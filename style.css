@@ -10,6 +10,7 @@
    04. Layout y utilidades
    05. Botones
    06. Formularios
+   07. Cards
    ========================================================================== */
 
 /* ==========================================================================
@@ -636,4 +637,85 @@ select.form-control {
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-5);
+}
+
+/* ==========================================================================
+   07. Cards
+   ========================================================================== */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #c6d2df;
+  box-shadow: var(--shadow-md);
+}
+
+/* Placeholder visual sin imágenes externas -------------------------------- */
+.card__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  font-size: 3.25rem;
+  line-height: 1;
+  background: linear-gradient(135deg, #dff3e8, #c7e5d6);
+}
+
+.card__media--cat {
+  background: linear-gradient(135deg, #fde8d7, #f8d3b4);
+}
+
+.card__media--bird {
+  background: linear-gradient(135deg, #dbeafe, #c7ddf9);
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.card__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.card__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background-color: #fbfdfc;
+  border-top: 1px solid var(--color-border);
 }
