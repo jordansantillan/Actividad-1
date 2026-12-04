@@ -230,7 +230,8 @@ externas.
 El layout base se adapta con `auto-fit` + `minmax`, sin media queries para
 cada componente. Las páginas interiores añaden dos puntos de quiebre: uno
 para apilar el formulario y otro para convertir la tabla en fichas legibles
-en pantallas pequeñas. Se verificó en anchos de 360, 768 y 1280 px.
+en pantallas pequeñas. Se verificó en vista móvil (~492 px) y escritorio
+(1440 px).
 
 ## Autor
 
