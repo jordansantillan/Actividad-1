@@ -1,31 +1,58 @@
 # Sistema de Control de Rescate y Adopción — UI Kit
 
-Prototipo estructural del sistema de gestión de un refugio de animales,
+Prototipo funcional del sistema de gestión de un refugio de animales,
 desarrollado con HTML5 semántico y un **design system en CSS3 puro** para la
 asignatura de Desarrollo de Sistemas Informáticos.
 
 La **Actividad 5** incorpora un UI Kit reutilizable (variables, tipografía,
 botones, formularios, cards y badges) sin frameworks ni dependencias externas.
+Las páginas del sistema consumen ese UI Kit y añaden interactividad con
+JavaScript nativo.
 
 ## Páginas
 
 | Archivo | Descripción |
 |---|---|
 | `index.html` | Showcase del UI Kit: paleta, tipografía y todos los componentes |
-| `dashboard.html` | Dashboard del refugio (Actividad 3, conservado) |
+| `dashboard.html` | Dashboard del refugio: cifras, proceso y casos recientes |
 | `reportar.html` | Formulario para registrar un animal rescatado |
-| `rescates.html` | Tabla con el listado de casos registrados |
+| `rescates.html` | Tabla con el listado de casos registrados y filtros |
 
 ## Estructura
 
-    ├── assets/
-    │   └── img/
     ├── index.html
     ├── dashboard.html
     ├── reportar.html
     ├── rescates.html
+    ├── app.js
     ├── style.css
     └── README.md
+
+---
+
+## Páginas del sistema
+
+Las tres páginas del refugio consumen el mismo `style.css`:
+
+| Página | Componentes aplicados |
+|---|---|
+| `dashboard.html` | Hero, badges, panels de estadísticas, pasos del proceso y cards de casos |
+| `reportar.html` | Formularios, selector de urgencia, panels laterales y botones |
+| `rescates.html` | Tabla responsive, badges, barra de búsqueda y filtro por urgencia |
+
+### Funcionalidad
+
+`app.js` aporta la interacción sin frameworks ni dependencias externas:
+
+- Al enviar el formulario de `reportar.html`, el caso se guarda en
+  `localStorage` con un código correlativo (`R-006`, `R-007`, …) y el navegador
+  redirige a `rescates.html`.
+- La tabla recupera los casos guardados y los muestra junto a los casos de
+  ejemplo, con el total actualizado y un aviso de registro.
+- El buscador filtra por código, título o categoría; el selector filtra por
+  urgencia. Si no hay coincidencias se muestra un estado vacío.
+- Toda la información se escribe con `textContent`, evitando inyecciones de
+  HTML. Los datos permanecen en el navegador y no se envían a un servidor.
 
 ---
 
@@ -200,10 +227,10 @@ externas.
 
 ## Responsive
 
-El layout es mobile-first y se adapta con `auto-fit` + `minmax`, sin
-media queries para cada componente. Se verificó en anchos de 360, 768 y
-1280 px. La única media query ajusta la cabecera y las acciones del hero
-por debajo de 640 px.
+El layout base se adapta con `auto-fit` + `minmax`, sin media queries para
+cada componente. Las páginas interiores añaden dos puntos de quiebre: uno
+para apilar el formulario y otro para convertir la tabla en fichas legibles
+en pantallas pequeñas. Se verificó en anchos de 360, 768 y 1280 px.
 
 ## Autor
 

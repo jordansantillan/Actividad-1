@@ -3,95 +3,225 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registra un nuevo caso de rescate animal en el Refugio Huellitas.">
   <title>Reportar rescate - Refugio Huellitas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
 
-  <header>
-    <a href="dashboard.html"><strong>Refugio Huellitas</strong></a>
-    <p>Centro de Rescate y Adopción de Animales</p>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-    <nav>
-      <ul>
-        <li><a href="dashboard.html">Inicio</a></li>
-        <li><a href="reportar.html">Reportar rescate</a></li>
-        <li><a href="rescates.html">Ver rescates</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="dashboard.html">
+        <span class="site-brand__mark" aria-hidden="true">🐾</span>
+        <span class="site-brand__text">
+          <strong>Refugio Huellitas</strong>
+          <small>Centro de Rescate y Adopción</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="dashboard.html">Inicio</a></li>
+          <li><a href="reportar.html" aria-current="page">Reportar rescate</a></li>
+          <li><a href="rescates.html">Ver rescates</a></li>
+          <li><a href="index.html">UI Kit</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="contenido">
 
-    <section>
-      <h1>Reportar un nuevo rescate</h1>
-      <p>
-        Completa el formulario para registrar un animal rescatado. Los campos
-        marcados son obligatorios.
-      </p>
-
-      <form action="rescates.html" method="get">
-
-        <fieldset>
-          <legend>Datos del animal</legend>
-
-          <p>
-            <label for="titulo">Título del caso o nombre provisional</label>
-            <input type="text" id="titulo" name="titulo" placeholder="Ej: Perro herido en la Avenida Universitaria" required>
-          </p>
-
-          <p>
-            <label for="categoria">Categoría</label>
-            <select id="categoria" name="categoria" required>
-              <option value="">Seleccione una categoría</option>
-              <option value="perros">Perros</option>
-              <option value="gatos">Gatos</option>
-              <option value="fauna-silvestre">Fauna Silvestre</option>
-            </select>
-          </p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Nivel de urgencia médica</legend>
-
-          <p>
-            <input type="radio" id="urgencia-alta" name="urgencia" value="alta" required>
-            <label for="urgencia-alta">Alta</label>
-          </p>
-
-          <p>
-            <input type="radio" id="urgencia-media" name="urgencia" value="media">
-            <label for="urgencia-media">Media</label>
-          </p>
-
-          <p>
-            <input type="radio" id="urgencia-baja" name="urgencia" value="baja">
-            <label for="urgencia-baja">Baja</label>
-          </p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Descripción del caso</legend>
-
-          <p>
-            <label for="descripcion">Estado en que se encontró al animal</label>
-            <textarea id="descripcion" name="descripcion" rows="6" cols="45" placeholder="Describa heridas, ubicación, comportamiento..." required></textarea>
-          </p>
-        </fieldset>
-
-        <p>
-          <button type="submit">Registrar rescate</button>
-          <button type="reset">Limpiar formulario</button>
+    <section class="hero hero--page" aria-labelledby="reportar-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="dashboard.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span>Reportar rescate</span>
+        </nav>
+        <p class="section__eyebrow">Nuevo caso</p>
+        <h1 id="reportar-title">Reportar un rescate</h1>
+        <p class="lead hero__lead">
+          Completa la información del animal para que nuestro equipo pueda
+          evaluar el caso y coordinar la atención. Los campos marcados con
+          <span class="form-label__required">*</span> son obligatorios.
         </p>
+      </div>
+    </section>
 
-      </form>
+    <section class="section">
+      <div class="container page-layout">
+
+        <form class="stack" id="formulario-rescate" action="rescates.html" method="get">
+
+          <section class="panel stack" aria-labelledby="datos-animal">
+            <div class="stack stack--sm">
+              <h2 class="form-section-title" id="datos-animal">Datos del animal</h2>
+              <p class="form-section-description">
+                Identifica el caso y la especie para asignar el protocolo
+                correcto.
+              </p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="titulo">
+                  Título del caso o nombre provisional
+                  <span class="form-label__required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="form-control"
+                  type="text"
+                  id="titulo"
+                  name="titulo"
+                  placeholder="Ej.: Perro herido en la Avenida Universitaria"
+                  maxlength="120"
+                  autocomplete="off"
+                  aria-describedby="titulo-ayuda"
+                  required>
+                <p class="form-hint" id="titulo-ayuda">
+                  Usa una frase breve que permita identificar el caso
+                  rápidamente.
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="categoria">
+                  Categoría
+                  <span class="form-label__required" aria-hidden="true">*</span>
+                </label>
+                <select class="form-control" id="categoria" name="categoria" required>
+                  <option value="">Selecciona una categoría</option>
+                  <option value="perros">Perros</option>
+                  <option value="gatos">Gatos</option>
+                  <option value="fauna-silvestre">Fauna silvestre</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel stack" aria-labelledby="urgencia-title">
+            <div class="stack stack--sm">
+              <h2 class="form-section-title" id="urgencia-title">Nivel de urgencia médica</h2>
+              <p class="form-section-description">
+                Selecciona la opción que mejor describa el estado del animal.
+              </p>
+            </div>
+
+            <fieldset class="urgency-fieldset">
+              <legend class="visually-hidden">Nivel de urgencia médica</legend>
+
+              <div class="urgency-grid">
+                <label class="urgency-option urgency-option--alta">
+                  <input type="radio" name="urgencia" value="alta" required>
+                  <span class="urgency-option__title">Alta</span>
+                  <span class="urgency-option__text">
+                    Riesgo de vida, heridas graves o peligro inmediato.
+                  </span>
+                </label>
+
+                <label class="urgency-option urgency-option--media">
+                  <input type="radio" name="urgencia" value="media">
+                  <span class="urgency-option__title">Media</span>
+                  <span class="urgency-option__text">
+                    Necesita atención pronta, pero puede esperar unas horas.
+                  </span>
+                </label>
+
+                <label class="urgency-option urgency-option--baja">
+                  <input type="radio" name="urgencia" value="baja">
+                  <span class="urgency-option__title">Baja</span>
+                  <span class="urgency-option__text">
+                    Animal estable que requiere evaluación y resguardo.
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="panel stack" aria-labelledby="descripcion-title">
+            <div class="stack stack--sm">
+              <h2 class="form-section-title" id="descripcion-title">Descripción del caso</h2>
+              <p class="form-section-description">
+                Cuéntanos qué observaste para que el equipo llegue preparado.
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="descripcion">
+                Estado en que se encontró al animal
+                <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                class="form-control"
+                id="descripcion"
+                name="descripcion"
+                rows="6"
+                maxlength="800"
+                placeholder="Describe heridas, ubicación exacta, comportamiento y cualquier detalle que ayude al rescate..."
+                aria-describedby="descripcion-ayuda"
+                required></textarea>
+              <p class="form-hint" id="descripcion-ayuda">
+                Incluye referencias de la ubicación y evita acercarte si el
+                animal está asustado o herido.
+              </p>
+            </div>
+          </section>
+
+          <p class="form-error" id="mensaje-error" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Registrar rescate</button>
+            <button class="btn btn--secondary" type="reset">Limpiar formulario</button>
+          </div>
+
+          <p class="text-small text-muted">
+            Este prototipo académico guarda los casos en el almacenamiento local
+            de tu navegador; no envía información a un servidor.
+          </p>
+        </form>
+
+        <aside class="page-aside" aria-label="Información de ayuda">
+          <section class="panel stack" aria-labelledby="antes-title">
+            <h2 class="form-section-title" id="antes-title">Antes de reportar</h2>
+            <ul class="tip-list">
+              <li>Observa al animal desde una distancia segura.</li>
+              <li>Anota la ubicación exacta y una referencia cercana.</li>
+              <li>No intentes manipular fauna silvestre sin apoyo.</li>
+              <li>Describe el estado del animal con el mayor detalle posible.</li>
+            </ul>
+          </section>
+
+          <section class="panel aside-panel--warning stack" aria-labelledby="emergencia-title">
+            <h3 id="emergencia-title">¿Es una emergencia?</h3>
+            <p>
+              Si el animal representa un peligro inmediato para las personas o
+              para él mismo, comunícate primero con los servicios de emergencia.
+            </p>
+            <a class="btn btn--danger btn--sm" href="tel:911">Llamar al 911</a>
+          </section>
+        </aside>
+
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>Refugio Huellitas - Centro de Rescate y Adopción</p>
-    <p>Contacto: contacto@refugiohuellitas.org</p>
-    <p>&copy; 2026 Refugio Huellitas. Todos los derechos reservados.</p>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Refugio Huellitas · Actividad 5 · &copy; 2026</p>
+      <nav aria-label="Enlaces del proyecto">
+        <ul>
+          <li><a href="dashboard.html">Inicio</a></li>
+          <li><a href="reportar.html">Reportar</a></li>
+          <li><a href="rescates.html">Rescates</a></li>
+          <li><a href="index.html">UI Kit</a></li>
+        </ul>
+      </nav>
+    </div>
   </footer>
 
 </body>
