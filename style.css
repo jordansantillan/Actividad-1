@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Refugio Huellitas — UI Kit (Actividad 5)
+   Design System en CSS3 puro para la asignatura de Desarrollo de Sistemas
+   Informáticos. Sin frameworks ni dependencias externas.
+
+   Índice
+   01. Variables (tokens de diseño)
+   02. Reset y base
+   03. Tipografía
+   ========================================================================== */
+
+/* ==========================================================================
+   01. Variables (tokens de diseño)
+   ========================================================================== */
+
+:root {
+  /* --- Colores de marca -------------------------------------------------- */
+  --color-primary: #1f6f4a;
+  --color-primary-hover: #185a3c;
+  --color-primary-soft: #e6f4ec;
+
+  --color-secondary: #475569;
+  --color-secondary-hover: #334155;
+  --color-secondary-soft: #e2e8f0;
+
+  /* --- Colores semánticos ------------------------------------------------ */
+  --color-success: #15803d;
+  --color-success-hover: #166534;
+  --color-error: #b91c1c;
+  --color-error-hover: #991b1b;
+  --color-warning: #b45309;
+  --color-warning-hover: #92400e;
+  --color-info: #1d4ed8;
+
+  /* --- Neutrales --------------------------------------------------------- */
+  --color-bg: #f7faf8;
+  --color-surface: #ffffff;
+  --color-text: #1f2933;
+  --color-text-muted: #52606d;
+  --color-border: #d9e2ec;
+  --color-focus-ring: rgba(31, 111, 74, 0.28);
+
+  /* --- Escala de espaciado (múltiplos de 4 px) --------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* --- Radios de borde --------------------------------------------------- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+
+  /* --- Sombras ----------------------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+
+  /* --- Tipografía -------------------------------------------------------- */
+  --font-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas,
+    monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+
+  --leading-tight: 1.2;
+  --leading-base: 1.6;
+
+  /* --- Movimiento -------------------------------------------------------- */
+  --transition-base: 180ms ease;
+}
+
+/* ==========================================================================
+   02. Reset y base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  color: #ffffff;
+  background-color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   03. Tipografía
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: var(--text-3xl);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+h4 {
+  font-size: var(--text-lg);
+}
+
+p {
+  color: var(--color-text);
+}
+
+strong {
+  font-weight: 700;
+}
+
+small {
+  font-size: var(--text-sm);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary-hover);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-6) 0;
+}
