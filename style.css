@@ -9,6 +9,7 @@
    03. Tipografía
    04. Layout y utilidades
    05. Botones
+   06. Formularios
    ========================================================================== */
 
 /* ==========================================================================
@@ -490,4 +491,149 @@ hr {
 
 .btn--block {
   width: 100%;
+}
+
+/* ==========================================================================
+   06. Formularios
+   ========================================================================== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-label__required {
+  color: var(--color-error);
+}
+
+.form-hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.form-error::before {
+  content: "⚠";
+}
+
+/* --- Controles ----------------------------------------------------------- */
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: 1.4;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.form-control::placeholder {
+  color: #829ab1;
+}
+
+.form-control:hover {
+  border-color: #b6c2cf;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.form-control:focus-visible {
+  outline: none;
+}
+
+.form-control:disabled {
+  color: var(--color-text-muted);
+  background-color: #f1f5f9;
+  cursor: not-allowed;
+}
+
+/* Estado inválido: se activa al salir del campo o de forma explícita ------ */
+.form-control:user-invalid,
+.form-control.is-invalid {
+  border-color: var(--color-error);
+}
+
+.form-control:user-invalid:focus,
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.18);
+}
+
+textarea.form-control {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+select.form-control {
+  padding-right: 2.5rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1rem;
+}
+
+/* --- Checkbox y radio ---------------------------------------------------- */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.form-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary);
+}
+
+.form-check label {
+  font-size: var(--text-sm);
+}
+
+/* --- Estructura del formulario ------------------------------------------- */
+.form-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.form-fieldset {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.form-fieldset legend {
+  padding-inline: var(--space-2);
+  font-weight: 700;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
 }
