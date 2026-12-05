@@ -246,6 +246,14 @@ Además:
 - Verificado en 1366 px (escritorio), 768 px (tablet), 390 px y 360 px (móvil)
   con las herramientas de desarrollador del navegador (F12).
 
+### Cómo comprobarlo
+
+1. Abre cualquier página (`dashboard.html`, `reportar.html` o `rescates.html`).
+2. Pulsa **F12** y activa el modo dispositivo (**Ctrl + Shift + M**).
+3. Prueba los anchos 360, 390, 768 y 1366 px.
+4. Comprueba que no aparece desplazamiento horizontal y que la navegación,
+   las tarjetas y la tabla se adaptan sin perder contenido.
+
 ## Autor
 
 Jordan Santillán — Universidad Técnica de Manabí
