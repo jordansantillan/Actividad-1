@@ -1128,6 +1128,14 @@ section[id] {
   }
 }
 
+/* --- Navegación equilibrada en pantallas muy estrechas -------------------- */
+@media (max-width: 380px) {
+  .site-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* --- Objetivos táctiles cómodos en dispositivos táctiles ------------------ */
 @media (hover: none) and (pointer: coarse) {
   .btn,
