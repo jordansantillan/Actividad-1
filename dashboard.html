@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel de control del Refugio Huellitas: rescates, adopciones y casos urgentes.">
+  <title>Inicio - Refugio Huellitas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="dashboard.html" aria-current="page">
+        <span class="site-brand__mark" aria-hidden="true">🐾</span>
+        <span class="site-brand__text">
+          <strong>Refugio Huellitas</strong>
+          <small>Centro de Rescate y Adopción</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="dashboard.html" aria-current="page">Inicio</a></li>
+          <li><a href="reportar.html">Reportar rescate</a></li>
+          <li><a href="rescates.html">Ver rescates</a></li>
+          <li><a href="index.html">UI Kit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero" aria-labelledby="inicio-title">
+      <div class="container">
+        <p class="section__eyebrow">Panel de control</p>
+        <h1 id="inicio-title">Bienvenido al Refugio Huellitas</h1>
+        <p class="lead hero__lead">
+          Somos un centro dedicado al rescate, la rehabilitación y la adopción de
+          animales en situación de abandono. Desde aquí puedes registrar un nuevo
+          caso o consultar los rescates que ya hemos atendido.
+        </p>
+
+        <div class="cluster hero__actions">
+          <a class="btn btn--primary btn--lg" href="reportar.html">Reportar un rescate</a>
+          <a class="btn btn--outline btn--lg" href="rescates.html">Ver casos registrados</a>
+        </div>
+
+        <div class="cluster hero__tags">
+          <span class="badge badge--success">128 rescates</span>
+          <span class="badge badge--info">34 en adopción</span>
+          <span class="badge badge--alta">7 casos urgentes</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="resumen-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">Resumen</p>
+          <h2 class="section__title" id="resumen-title">El refugio en cifras</h2>
+          <p class="section__description">
+            Un vistazo al trabajo que realizamos todos los días con el apoyo de
+            voluntarios, veterinarios y adoptantes.
+          </p>
+        </header>
+
+        <div class="grid">
+          <article class="panel stat">
+            <span class="stat__icon" aria-hidden="true">🐾</span>
+            <p class="stat__value">128</p>
+            <h3 class="stat__label">Animales rescatados</h3>
+            <p class="stat__text">
+              Animales que recibieron atención y un lugar seguro desde la
+              apertura del refugio.
+            </p>
+          </article>
+
+          <article class="panel stat stat--info">
+            <span class="stat__icon" aria-hidden="true">🏡</span>
+            <p class="stat__value">34</p>
+            <h3 class="stat__label">En proceso de adopción</h3>
+            <p class="stat__text">
+              Animales recuperados y listos para encontrar un nuevo hogar
+              responsable.
+            </p>
+          </article>
+
+          <article class="panel stat stat--warning">
+            <span class="stat__icon" aria-hidden="true">⚠️</span>
+            <p class="stat__value">7</p>
+            <h3 class="stat__label">Casos urgentes</h3>
+            <p class="stat__text">
+              Casos que requieren atención médica inmediata y seguimiento
+              constante.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="proceso-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">Proceso</p>
+          <h2 class="section__title" id="proceso-title">¿Cómo funciona?</h2>
+          <p class="section__description">
+            Un proceso claro para que cada rescate reciba la atención que
+            necesita, desde el reporte hasta la adopción.
+          </p>
+        </header>
+
+        <ol class="process-grid">
+          <li class="step">
+            <span class="step__number" aria-hidden="true">1</span>
+            <h3 class="step__title">Reporta el caso</h3>
+            <p class="step__text">
+              Registra el animal rescatado con su categoría, ubicación y nivel
+              de urgencia.
+            </p>
+          </li>
+          <li class="step">
+            <span class="step__number" aria-hidden="true">2</span>
+            <h3 class="step__title">Recibe atención</h3>
+            <p class="step__text">
+              El equipo veterinario evalúa al animal y define su tratamiento y
+              seguimiento.
+            </p>
+          </li>
+          <li class="step">
+            <span class="step__number" aria-hidden="true">3</span>
+            <h3 class="step__title">Encuentra un hogar</h3>
+            <p class="step__text">
+              Una vez recuperado, el animal pasa al proceso de adopción
+              responsable.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="recientes-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">Seguimiento</p>
+          <h2 class="section__title" id="recientes-title">Casos recientes</h2>
+          <p class="section__description">
+            Algunos de los casos que el refugio ha atendido durante las últimas
+            semanas.
+          </p>
+        </header>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card__media" role="img" aria-label="Ilustración de un perro mestizo">🐕</div>
+            <div class="card__body">
+              <div class="cluster">
+                <span class="badge badge--alta">Urgencia alta</span>
+                <span class="badge badge--warning">En tratamiento</span>
+              </div>
+              <h3 class="card__title">Rocky</h3>
+              <p class="card__meta"><span>Perro mestizo</span> · <span>2 años</span></p>
+              <p class="card__text">
+                Rescatado en la Avenida Universitaria con una herida en la pata
+                delantera. Ya recibe tratamiento veterinario.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">R-001 · 12/11/2026</span>
+              <a class="btn btn--outline btn--sm" href="rescates.html">Ver ficha</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--cat" role="img" aria-label="Ilustración de una gata con sus crías">🐈</div>
+            <div class="card__body">
+              <div class="cluster">
+                <span class="badge badge--media">Urgencia media</span>
+                <span class="badge badge--info">En adopción</span>
+              </div>
+              <h3 class="card__title">Luna</h3>
+              <p class="card__meta"><span>Gata doméstica</span> · <span>1 año</span></p>
+              <p class="card__text">
+                Encontrada con sus crías en un terreno baldío. Está lista para
+                una adopción responsable junto a su camada.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">R-002 · 10/11/2026</span>
+              <a class="btn btn--outline btn--sm" href="rescates.html">Ver ficha</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--bird" role="img" aria-label="Ilustración de un ave silvestre">🦜</div>
+            <div class="card__body">
+              <div class="cluster">
+                <span class="badge badge--baja">Urgencia baja</span>
+                <span class="badge badge--success">Recuperado</span>
+              </div>
+              <h3 class="card__title">Kiwi</h3>
+              <p class="card__meta"><span>Ave silvestre</span> · <span>3 meses</span></p>
+              <p class="card__text">
+                Ingresó con un ala fracturada. Tras varias semanas de
+                rehabilitación, ya puede volar y volverá a su hábitat.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">R-003 · 08/11/2026</span>
+              <a class="btn btn--outline btn--sm" href="rescates.html">Ver ficha</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="cluster section__footer">
+          <a class="btn btn--primary" href="rescates.html">Ver todos los casos</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Refugio Huellitas · Actividad 6 · &copy; 2026</p>
+      <nav aria-label="Enlaces del proyecto">
+        <ul>
+          <li><a href="dashboard.html">Inicio</a></li>
+          <li><a href="reportar.html">Reportar</a></li>
+          <li><a href="rescates.html">Rescates</a></li>
+          <li><a href="index.html">UI Kit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -3,78 +3,526 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio - Refugio Huellitas</title>
+  <meta name="description" content="UI Kit del Refugio Huellitas: design system en CSS3 puro con variables, botones, formularios, cards y badges.">
+  <title>UI Kit - Refugio Huellitas</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <a href="index.html"><strong>Refugio Huellitas</strong></a>
-    <p>Centro de Rescate y Adopción de Animales</p>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="reportar.html">Reportar rescate</a></li>
-        <li><a href="rescates.html">Ver rescates</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html" aria-current="page">
+        <span class="site-brand__mark" aria-hidden="true">🐾</span>
+        <span class="site-brand__text">
+          <strong>Refugio Huellitas</strong>
+          <small>UI Kit · Actividad 5</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#paleta">Paleta</a></li>
+          <li><a href="#tipografia">Tipografía</a></li>
+          <li><a href="#botones">Botones</a></li>
+          <li><a href="#formularios">Formularios</a></li>
+          <li><a href="#cards">Cards</a></li>
+          <li><a href="#badges">Badges</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reportar.html">Reportar</a></li>
+          <li><a href="rescates.html">Rescates</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="contenido">
 
-    <section>
-      <h1>Bienvenido al Refugio Huellitas</h1>
-      <p>
-        Somos un centro dedicado al rescate, rehabilitación y adopción de
-        animales en situación de abandono. Desde aquí puedes registrar un
-        nuevo caso o consultar los rescates que ya hemos atendido.
-      </p>
+    <!-- ==================================================================
+         Portada del UI Kit
+         ================================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="section__eyebrow">Design System · CSS3 puro</p>
+        <h1 id="hero-title">Un UI Kit para el Refugio Huellitas</h1>
+        <p class="lead hero__lead">
+          Componentes reutilizables para el sistema de rescate y adopción:
+          variables de diseño, tipografía, botones, formularios, cards y
+          badges. Sin frameworks ni dependencias externas.
+        </p>
+        <div class="cluster hero__actions">
+          <a class="btn btn--primary btn--lg" href="#botones">Explorar componentes</a>
+          <a class="btn btn--outline btn--lg" href="dashboard.html">Ir al dashboard</a>
+        </div>
+        <div class="cluster hero__tags">
+          <span class="badge badge--success">CSS3 puro</span>
+          <span class="badge badge--info">Responsive</span>
+          <span class="badge badge--neutral">Accesible AA</span>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Resumen del refugio</h2>
+    <!-- ==================================================================
+         01. Paleta de colores
+         ================================================================== -->
+    <section class="section" id="paleta" aria-labelledby="paleta-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">01 · Fundamentos</p>
+          <h2 class="section__title" id="paleta-title">Paleta de colores</h2>
+          <p class="section__description">
+            Los colores del sistema se declaran como variables CSS en
+            <code>:root</code>, de modo que cualquier componente los reutiliza
+            sin repetir valores hexadecimales.
+          </p>
+        </header>
 
-      <article>
-        <h3>Animales rescatados</h3>
-        <p><strong>128</strong> animales han sido rescatados desde la apertura del refugio.</p>
-      </article>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch__color swatch__color--primary" aria-hidden="true"></div>
+            <div class="swatch__info">
+              <span class="swatch__name">Primario</span>
+              <span class="swatch__token">--color-primary</span>
+              <span class="swatch__hex">#1F6F4A</span>
+            </div>
+          </div>
 
-      <article>
-        <h3>En proceso de adopción</h3>
-        <p><strong>34</strong> animales se encuentran listos para encontrar un nuevo hogar.</p>
-      </article>
+          <div class="swatch">
+            <div class="swatch__color swatch__color--secondary" aria-hidden="true"></div>
+            <div class="swatch__info">
+              <span class="swatch__name">Secundario</span>
+              <span class="swatch__token">--color-secondary</span>
+              <span class="swatch__hex">#475569</span>
+            </div>
+          </div>
 
-      <article>
-        <h3>Casos urgentes</h3>
-        <p><strong>7</strong> casos requieren atención médica inmediata.</p>
-      </article>
+          <div class="swatch">
+            <div class="swatch__color swatch__color--success" aria-hidden="true"></div>
+            <div class="swatch__info">
+              <span class="swatch__name">Éxito</span>
+              <span class="swatch__token">--color-success</span>
+              <span class="swatch__hex">#15803D</span>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch__color swatch__color--error" aria-hidden="true"></div>
+            <div class="swatch__info">
+              <span class="swatch__name">Error</span>
+              <span class="swatch__token">--color-error</span>
+              <span class="swatch__hex">#B91C1C</span>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch__color swatch__color--warning" aria-hidden="true"></div>
+            <div class="swatch__info">
+              <span class="swatch__name">Advertencia</span>
+              <span class="swatch__token">--color-warning</span>
+              <span class="swatch__hex">#B45309</span>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch__color swatch__color--info" aria-hidden="true"></div>
+            <div class="swatch__info">
+              <span class="swatch__name">Información</span>
+              <span class="swatch__token">--color-info</span>
+              <span class="swatch__hex">#1D4ED8</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>¿Cómo funciona?</h2>
+    <!-- ==================================================================
+         02. Tipografía
+         ================================================================== -->
+    <section class="section section--alt" id="tipografia" aria-labelledby="tipografia-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">02 · Fundamentos</p>
+          <h2 class="section__title" id="tipografia-title">Tipografía base</h2>
+          <p class="section__description">
+            Se usa una pila de fuentes del sistema para evitar dependencias
+            externas. La escala va de <code>--text-xs</code> a
+            <code>--text-3xl</code>.
+          </p>
+        </header>
 
-      <article>
-        <h3>1. Reporta el caso</h3>
-        <p>Registra el animal rescatado con su categoría y nivel de urgencia.</p>
-      </article>
+        <div class="panel type-specimen">
+          <div class="type-row">
+            <span class="type-row__label">H1 · --text-3xl</span>
+            <h1>Rescate y adopción responsable</h1>
+          </div>
+          <div class="type-row">
+            <span class="type-row__label">H2 · --text-2xl</span>
+            <h2>Cada huella cuenta</h2>
+          </div>
+          <div class="type-row">
+            <span class="type-row__label">H3 · --text-xl</span>
+            <h3>Historias que encuentran hogar</h3>
+          </div>
+          <div class="type-row">
+            <span class="type-row__label">Párrafo · --text-base</span>
+            <p>
+              El refugio recibe animales en situación de abandono, les brinda
+              atención veterinaria y los prepara para una adopción responsable.
+            </p>
+          </div>
+          <div class="type-row">
+            <span class="type-row__label">Small · --text-sm</span>
+            <p class="text-small text-muted">
+              Texto de apoyo para notas, ayudas y metadatos de las fichas.
+            </p>
+          </div>
+          <div class="type-row">
+            <span class="type-row__label">Code · --font-mono</span>
+            <code>--color-primary: #1f6f4a;</code>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <article>
-        <h3>2. Recibe atención</h3>
-        <p>El equipo veterinario evalúa al animal y define su tratamiento.</p>
-      </article>
+    <!-- ==================================================================
+         03. Botones
+         ================================================================== -->
+    <section class="section" id="botones" aria-labelledby="botones-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">03 · Componentes</p>
+          <h2 class="section__title" id="botones-title">Botones</h2>
+          <p class="section__description">
+            Clase base <code>.btn</code> y variantes semánticas. Todos incluyen
+            estados <code>:hover</code>, <code>:focus-visible</code>,
+            <code>:active</code> y <code>:disabled</code>.
+          </p>
+        </header>
 
-      <article>
-        <h3>3. Encuentra un hogar</h3>
-        <p>Una vez recuperado, el animal pasa al proceso de adopción responsable.</p>
-      </article>
+        <div class="grid">
+          <div class="panel stack">
+            <h3>Variantes</h3>
+            <div class="cluster">
+              <button class="btn btn--primary" type="button">Primario</button>
+              <button class="btn btn--secondary" type="button">Secundario</button>
+              <button class="btn btn--danger" type="button">Peligro</button>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--outline" type="button">Outline</button>
+              <button class="btn btn--ghost" type="button">Ghost</button>
+            </div>
+          </div>
+
+          <div class="panel stack">
+            <h3>Tamaños y estados</h3>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button">Pequeño</button>
+              <button class="btn btn--primary" type="button">Normal</button>
+              <button class="btn btn--primary btn--lg" type="button">Grande</button>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary" type="button" disabled>Deshabilitado</button>
+              <button class="btn btn--danger btn--sm" type="button" disabled>No disponible</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         04. Formularios
+         ================================================================== -->
+    <section class="section section--alt" id="formularios" aria-labelledby="formularios-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">04 · Componentes</p>
+          <h2 class="section__title" id="formularios-title">Formularios</h2>
+          <p class="section__description">
+            Inputs, selects y textareas comparten <code>.form-control</code>.
+            Al enfocar, el borde cambia de color y se añade un anillo de foco
+            accesible.
+          </p>
+        </header>
+
+        <div class="panel">
+          <form class="stack" action="rescates.html" method="get" aria-labelledby="form-demo-title">
+            <div class="stack stack--sm">
+              <h3 id="form-demo-title">Registrar un nuevo rescate</h3>
+              <p class="text-small text-muted">
+                Los campos marcados con <span class="form-label__required">*</span>
+                son obligatorios.
+              </p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="demo-nombre">
+                  Nombre provisional <span class="form-label__required" aria-hidden="true">*</span>
+                </label>
+                <input class="form-control" type="text" id="demo-nombre" name="nombre"
+                       placeholder="Ej.: Rocky" required>
+                <p class="form-hint">Nombre con el que se identifica al animal.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="demo-especie">
+                  Especie <span class="form-label__required" aria-hidden="true">*</span>
+                </label>
+                <select class="form-control" id="demo-especie" name="especie" required>
+                  <option value="">Selecciona una especie</option>
+                  <option value="perro">Perro</option>
+                  <option value="gato">Gato</option>
+                  <option value="fauna-silvestre">Fauna silvestre</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="demo-urgencia">
+                  Urgencia <span class="form-label__required" aria-hidden="true">*</span>
+                </label>
+                <select class="form-control" id="demo-urgencia" name="urgencia" required>
+                  <option value="">Selecciona el nivel</option>
+                  <option value="alta">Alta</option>
+                  <option value="media">Media</option>
+                  <option value="baja">Baja</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="demo-telefono">
+                  Teléfono de contacto <span class="form-label__required" aria-hidden="true">*</span>
+                </label>
+                <input class="form-control is-invalid" type="tel" id="demo-telefono"
+                       name="telefono" value="09" aria-invalid="true"
+                       aria-describedby="demo-telefono-hint demo-telefono-error" required>
+                <p class="form-hint" id="demo-telefono-hint">
+                  Ejemplo de estado inválido: se esperan 10 dígitos.
+                </p>
+                <p class="form-error" id="demo-telefono-error">
+                  Ingresa un teléfono válido de 10 dígitos.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="demo-descripcion">
+                Descripción del caso <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <textarea class="form-control" id="demo-descripcion" name="descripcion" rows="4"
+                        placeholder="Ubicación, estado del animal, heridas visibles..."
+                        aria-describedby="demo-descripcion-hint" required></textarea>
+              <p class="form-hint" id="demo-descripcion-hint">
+                Cuanta más información, mejor será la evaluación veterinaria.
+              </p>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="demo-urgente" name="urgente" value="si">
+              <label for="demo-urgente">El animal requiere atención inmediata</label>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit">Registrar rescate</button>
+              <button class="btn btn--secondary" type="reset">Limpiar formulario</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         05. Cards
+         ================================================================== -->
+    <section class="section" id="cards" aria-labelledby="cards-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">05 · Componentes</p>
+          <h2 class="section__title" id="cards-title">Cards de animales</h2>
+          <p class="section__description">
+            Tarjetas con sombra, bordes redondeados y un placeholder visual
+            generado con CSS, sin imágenes externas.
+          </p>
+        </header>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card__media" role="img" aria-label="Ilustración de un perro mestizo">🐕</div>
+            <div class="card__body">
+              <div class="cluster">
+                <span class="badge badge--alta">Urgencia alta</span>
+                <span class="badge badge--warning">En tratamiento</span>
+              </div>
+              <h3 class="card__title">Rocky</h3>
+              <p class="card__meta"><span>Perro mestizo</span> · <span>2 años</span></p>
+              <p class="card__text">
+                Rescatado en la Avenida Universitaria con una herida en la pata
+                delantera. Ya recibe tratamiento veterinario.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">R-001 · 12/11/2026</span>
+              <a class="btn btn--outline btn--sm" href="rescates.html">Ver ficha</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--cat" role="img" aria-label="Ilustración de una gata con sus crías">🐈</div>
+            <div class="card__body">
+              <div class="cluster">
+                <span class="badge badge--media">Urgencia media</span>
+                <span class="badge badge--info">En adopción</span>
+              </div>
+              <h3 class="card__title">Luna</h3>
+              <p class="card__meta"><span>Gata doméstica</span> · <span>1 año</span></p>
+              <p class="card__text">
+                Encontrada con sus crías en un terreno baldío. Está lista para
+                una adopción responsable junto a su camada.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">R-002 · 10/11/2026</span>
+              <a class="btn btn--outline btn--sm" href="rescates.html">Ver ficha</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--bird" role="img" aria-label="Ilustración de un ave silvestre">🦜</div>
+            <div class="card__body">
+              <div class="cluster">
+                <span class="badge badge--baja">Urgencia baja</span>
+                <span class="badge badge--success">Recuperado</span>
+              </div>
+              <h3 class="card__title">Kiwi</h3>
+              <p class="card__meta"><span>Ave silvestre</span> · <span>3 meses</span></p>
+              <p class="card__text">
+                Ingresó con un ala fracturada. Tras varias semanas de
+                rehabilitación, ya puede volar y volverá a su hábitat.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">R-003 · 08/11/2026</span>
+              <a class="btn btn--outline btn--sm" href="rescates.html">Ver ficha</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         06. Badges
+         ================================================================== -->
+    <section class="section section--alt" id="badges" aria-labelledby="badges-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">06 · Componentes</p>
+          <h2 class="section__title" id="badges-title">Badges de urgencia y estado</h2>
+          <p class="section__description">
+            Etiquetas compactas para comunicar el nivel de urgencia médica y el
+            estado de cada caso dentro del refugio.
+          </p>
+        </header>
+
+        <div class="grid">
+          <div class="panel stack">
+            <h3>Urgencia</h3>
+            <div class="cluster">
+              <span class="badge badge--alta">Alta</span>
+              <span class="badge badge--media">Media</span>
+              <span class="badge badge--baja">Baja</span>
+            </div>
+          </div>
+
+          <div class="panel stack">
+            <h3>Estado</h3>
+            <div class="cluster">
+              <span class="badge badge--success">Recuperado</span>
+              <span class="badge badge--warning">En tratamiento</span>
+              <span class="badge badge--danger">Crítico</span>
+              <span class="badge badge--info">En adopción</span>
+              <span class="badge badge--neutral">Sin asignar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         07. Páginas del sistema
+         ================================================================== -->
+    <section class="section" id="paginas" aria-labelledby="paginas-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__eyebrow">07 · Aplicación</p>
+          <h2 class="section__title" id="paginas-title">Páginas del sistema</h2>
+          <p class="section__description">
+            Los mismos componentes del UI Kit aplicados al dashboard, al
+            formulario de reporte y al registro de rescates.
+          </p>
+        </header>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card__media" role="img" aria-label="Ilustración del panel de control">🏠</div>
+            <div class="card__body">
+              <h3 class="card__title">Dashboard</h3>
+              <p class="card__text">
+                Resumen del refugio, cifras principales y casos recientes en una
+                sola vista.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">Inicio</span>
+              <a class="btn btn--outline btn--sm" href="dashboard.html">Abrir dashboard</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--cat" role="img" aria-label="Ilustración de un formulario">📝</div>
+            <div class="card__body">
+              <h3 class="card__title">Reportar rescate</h3>
+              <p class="card__text">
+                Formulario con campos validados, selector de urgencia y panel de
+                recomendaciones.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">Nuevo caso</span>
+              <a class="btn btn--outline btn--sm" href="reportar.html">Abrir formulario</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media card__media--bird" role="img" aria-label="Ilustración de una tabla de registros">📋</div>
+            <div class="card__body">
+              <h3 class="card__title">Rescates registrados</h3>
+              <p class="card__text">
+                Tabla de casos con badges de urgencia, estados y filtros de
+                búsqueda.
+              </p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">Registro</span>
+              <a class="btn btn--outline btn--sm" href="rescates.html">Abrir registro</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>Refugio Huellitas - Centro de Rescate y Adopción</p>
-    <p>Contacto: contacto@refugiohuellitas.org</p>
-    <p>&copy; 2026 Refugio Huellitas. Todos los derechos reservados.</p>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Refugio Huellitas · UI Kit de la Actividad 5</p>
+      <nav aria-label="Enlaces del proyecto">
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reportar.html">Reportar rescate</a></li>
+          <li><a href="rescates.html">Rescates</a></li>
+        </ul>
+      </nav>
+    </div>
   </footer>
 
 </body>

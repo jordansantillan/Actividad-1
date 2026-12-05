@@ -3,104 +3,188 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta y filtra los casos de rescate registrados por el Refugio Huellitas.">
   <title>Rescates registrados - Refugio Huellitas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
 
-  <header>
-    <a href="index.html"><strong>Refugio Huellitas</strong></a>
-    <p>Centro de Rescate y Adopción de Animales</p>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="reportar.html">Reportar rescate</a></li>
-        <li><a href="rescates.html">Ver rescates</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="dashboard.html">
+        <span class="site-brand__mark" aria-hidden="true">🐾</span>
+        <span class="site-brand__text">
+          <strong>Refugio Huellitas</strong>
+          <small>Centro de Rescate y Adopción</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="dashboard.html">Inicio</a></li>
+          <li><a href="reportar.html">Reportar rescate</a></li>
+          <li><a href="rescates.html" aria-current="page">Ver rescates</a></li>
+          <li><a href="index.html">UI Kit</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="contenido">
 
-    <section>
-      <h1>Rescates registrados</h1>
-      <p>
-        Listado de los casos atendidos por el refugio, ordenados del más
-        reciente al más antiguo.
-      </p>
+    <section class="hero hero--page" aria-labelledby="rescates-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="dashboard.html">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span>Ver rescates</span>
+        </nav>
+        <p class="section__eyebrow">Registro</p>
+        <h1 id="rescates-title">Rescates registrados</h1>
+        <p class="lead hero__lead">
+          Consulta los casos atendidos por el refugio, del más reciente al más
+          antiguo. Puedes buscar por código, título o categoría y filtrar por
+          nivel de urgencia.
+        </p>
+        <div class="cluster hero__actions">
+          <a class="btn btn--primary" href="reportar.html">Registrar nuevo rescate</a>
+        </div>
+      </div>
+    </section>
 
-      <table>
-        <caption>Registro de casos de rescate - Noviembre 2026</caption>
+    <section class="section">
+      <div class="container">
 
-        <thead>
-          <tr>
-            <th scope="col">Código</th>
-            <th scope="col">Fecha</th>
-            <th scope="col">Título del caso</th>
-            <th scope="col">Categoría</th>
-            <th scope="col">Urgencia</th>
-            <th scope="col">Estado</th>
-          </tr>
-        </thead>
+        <div class="alert" id="aviso-registro" role="status" hidden></div>
 
-        <tbody>
-          <tr>
-            <td>R-001</td>
-            <td>12/11/2026</td>
-            <td>Perro herido en la Avenida Universitaria</td>
-            <td>Perros</td>
-            <td>Alta</td>
-            <td>En tratamiento</td>
-          </tr>
-          <tr>
-            <td>R-002</td>
-            <td>10/11/2026</td>
-            <td>Gata con crías en estado de abandono</td>
-            <td>Gatos</td>
-            <td>Media</td>
-            <td>En adopción</td>
-          </tr>
-          <tr>
-            <td>R-003</td>
-            <td>08/11/2026</td>
-            <td>Ave con ala fracturada</td>
-            <td>Fauna Silvestre</td>
-            <td>Alta</td>
-            <td>En tratamiento</td>
-          </tr>
-          <tr>
-            <td>R-004</td>
-            <td>05/11/2026</td>
-            <td>Cachorro desnutrido en terreno baldío</td>
-            <td>Perros</td>
-            <td>Baja</td>
-            <td>Recuperado</td>
-          </tr>
-          <tr>
-            <td>R-005</td>
-            <td>03/11/2026</td>
-            <td>Gato atrapado en alcantarilla</td>
-            <td>Gatos</td>
-            <td>Media</td>
-            <td>Recuperado</td>
-          </tr>
-        </tbody>
+        <div class="toolbar">
+          <div class="search-box">
+            <label class="visually-hidden" for="buscar">Buscar casos</label>
+            <input
+              class="form-control"
+              type="search"
+              id="buscar"
+              placeholder="Buscar casos..."
+              autocomplete="off">
+          </div>
 
-        <tfoot>
-          <tr>
-            <td colspan="5">Total de casos registrados</td>
-            <td>5</td>
-          </tr>
-        </tfoot>
-      </table>
+          <div class="filter-box">
+            <label class="form-label" for="filtrar-urgencia">Urgencia</label>
+            <select class="form-control" id="filtrar-urgencia">
+              <option value="">Todas</option>
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+
+          <p class="results-count" id="contador-resultados" aria-live="polite">Mostrando 5 casos</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="tabla-rescates">
+            <caption class="visually-hidden">
+              Registro de casos de rescate del Refugio Huellitas
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Título del caso</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Urgencia</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+
+            <tbody id="cuerpo-tabla">
+              <tr data-urgencia="alta" data-codigo="R-001">
+                <td data-label="Código"><span class="case-code">R-001</span></td>
+                <td data-label="Fecha">12/11/2026</td>
+                <td data-label="Título del caso"><span class="case-title">Perro herido en la Avenida Universitaria</span></td>
+                <td data-label="Categoría">Perros</td>
+                <td data-label="Urgencia"><span class="badge badge--alta">Alta</span></td>
+                <td data-label="Estado"><span class="badge badge--warning">En tratamiento</span></td>
+              </tr>
+              <tr data-urgencia="media" data-codigo="R-002">
+                <td data-label="Código"><span class="case-code">R-002</span></td>
+                <td data-label="Fecha">10/11/2026</td>
+                <td data-label="Título del caso"><span class="case-title">Gata con crías en estado de abandono</span></td>
+                <td data-label="Categoría">Gatos</td>
+                <td data-label="Urgencia"><span class="badge badge--media">Media</span></td>
+                <td data-label="Estado"><span class="badge badge--info">En adopción</span></td>
+              </tr>
+              <tr data-urgencia="alta" data-codigo="R-003">
+                <td data-label="Código"><span class="case-code">R-003</span></td>
+                <td data-label="Fecha">08/11/2026</td>
+                <td data-label="Título del caso"><span class="case-title">Ave con ala fracturada</span></td>
+                <td data-label="Categoría">Fauna silvestre</td>
+                <td data-label="Urgencia"><span class="badge badge--alta">Alta</span></td>
+                <td data-label="Estado"><span class="badge badge--warning">En tratamiento</span></td>
+              </tr>
+              <tr data-urgencia="baja" data-codigo="R-004">
+                <td data-label="Código"><span class="case-code">R-004</span></td>
+                <td data-label="Fecha">05/11/2026</td>
+                <td data-label="Título del caso"><span class="case-title">Cachorro desnutrido en terreno baldío</span></td>
+                <td data-label="Categoría">Perros</td>
+                <td data-label="Urgencia"><span class="badge badge--baja">Baja</span></td>
+                <td data-label="Estado"><span class="badge badge--success">Recuperado</span></td>
+              </tr>
+              <tr data-urgencia="media" data-codigo="R-005">
+                <td data-label="Código"><span class="case-code">R-005</span></td>
+                <td data-label="Fecha">03/11/2026</td>
+                <td data-label="Título del caso"><span class="case-title">Gato atrapado en alcantarilla</span></td>
+                <td data-label="Categoría">Gatos</td>
+                <td data-label="Urgencia"><span class="badge badge--media">Media</span></td>
+                <td data-label="Estado"><span class="badge badge--success">Recuperado</span></td>
+              </tr>
+            </tbody>
+
+            <tfoot>
+              <tr>
+                <td colspan="5">Total de casos registrados</td>
+                <td id="total-casos">5</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="empty-state" id="estado-vacio" hidden>
+          <strong>No encontramos casos con esos filtros</strong>
+          <p>Prueba con otra búsqueda o cambia el nivel de urgencia.</p>
+        </div>
+
+        <div class="legend" aria-label="Leyenda de urgencias">
+          <span class="legend__label">Urgencia:</span>
+          <span class="badge badge--alta">Alta</span>
+          <span class="badge badge--media">Media</span>
+          <span class="badge badge--baja">Baja</span>
+        </div>
+
+        <p class="text-small text-muted">
+          Los casos nuevos se guardan en el almacenamiento local del navegador.
+        </p>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>Refugio Huellitas - Centro de Rescate y Adopción</p>
-    <p>Contacto: contacto@refugiohuellitas.org</p>
-    <p>&copy; 2026 Refugio Huellitas. Todos los derechos reservados.</p>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Refugio Huellitas · Actividad 6 · &copy; 2026</p>
+      <nav aria-label="Enlaces del proyecto">
+        <ul>
+          <li><a href="dashboard.html">Inicio</a></li>
+          <li><a href="reportar.html">Reportar</a></li>
+          <li><a href="rescates.html">Rescates</a></li>
+          <li><a href="index.html">UI Kit</a></li>
+        </ul>
+      </nav>
+    </div>
   </footer>
 
 </body>
