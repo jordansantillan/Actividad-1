@@ -253,7 +253,7 @@ hr {
 }
 
 .section {
-  padding-block: var(--space-7);
+  padding-block: clamp(var(--space-6), 5vw, var(--space-8));
 }
 
 .section--alt {
@@ -1695,6 +1695,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 main {
