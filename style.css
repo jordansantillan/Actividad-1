@@ -1111,6 +1111,34 @@ section[id] {
     min-height: 44px;
     padding: 0.5rem 0.7rem;
   }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .search-box,
+  .filter-box {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+/* --- Objetivos táctiles cómodos en dispositivos táctiles ------------------ */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .form-control,
+  .site-nav a {
+    min-height: 44px;
+  }
+
+  .btn {
+    padding-block: 0.7rem;
+  }
 }
 
 /* ==========================================================================
