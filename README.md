@@ -225,13 +225,26 @@ externas.
 - `prefers-reduced-motion` desactiva animaciones y desplazamiento suave.
 - Emojis decorativos con `aria-hidden` o `role="img"` + `aria-label`.
 
-## Responsive
+## Diseño adaptable (responsive)
 
-El layout base se adapta con `auto-fit` + `minmax`, sin media queries para
-cada componente. Las páginas interiores añaden dos puntos de quiebre: uno
-para apilar el formulario y otro para convertir la tabla en fichas legibles
-en pantallas pequeñas. Se verificó en vista móvil (~492 px) y escritorio
-(1440 px).
+El layout se construye con **Flexbox** y **CSS Grid** fluidos (`auto-fit` +
+`minmax`), sin anchos fijos. Sobre esa base se aplican media queries:
+
+| Punto de quiebre | Qué cambia |
+|---|---|
+| `max-width: 900px` | El layout de dos columnas de las páginas interiores pasa a una columna. |
+| `max-width: 760px` | La tabla de rescates se convierte en fichas apiladas con etiquetas y la barra de búsqueda ocupa todo el ancho. |
+| `max-width: 640px` | Cabecera y navegación centradas; acciones del hero en columna. |
+| `max-width: 480px` | Cabecera apilada, navegación a ancho completo, botones y campos con altura táctil de 44 px y acciones de formulario a ancho completo. |
+| `max-width: 380px` | Navegación en cuadrícula 2×2 para evitar enlaces huérfanos. |
+| `hover: none` + `pointer: coarse` | Objetivos táctiles de al menos 44 px en botones, campos y enlaces. |
+
+Además:
+
+- Tipografía y espaciados fluidos con `clamp()`.
+- `min-height: 100dvh` para mantener el pie de página al final de la pantalla.
+- Verificado en 1366 px (escritorio), 768 px (tablet), 390 px y 360 px (móvil)
+  con las herramientas de desarrollador del navegador (F12).
 
 ## Autor
 
