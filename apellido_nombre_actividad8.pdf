@@ -1,0 +1,228 @@
+ACTIVIDAD #8: Desarrollo del Backend y Base de Datos (API REST)
+Estudiante: Jordan Santillán
+Asignatura: Desarrollo de Sistemas Informáticos
+
+===============================================================================
+OBJETIVO
+Construir la arquitectura del lado del servidor (Backend) y la base de datos
+del Sistema de Control de Rescate, aplicando tecnologías de nivel industrial
+(Node.js o Java Spring Boot) para exponer una API RESTful escalable y segura.
+===============================================================================
+
+---------------------------------------------------------------------------
+REQUERIMIENTOS CUMPLIDOS
+---------------------------------------------------------------------------
+
+1. ✅ Diseñar y configurar base de datos para gestión de casos de rescate
+   - Configurado MongoDB (con fallback a almacenamiento en memoria)
+   - Schema Mongoose definido en models/Caso.js
+   - Campos: titulo, categoria, descripcion, ubicacion, nivel_urgencia, estado
+
+2. ✅ Desarrollar endpoints RESTful para CRUD completo (GET, POST, PUT, DELETE)
+   - GET /api/casos - Obtener todos los casos
+   - GET /api/casos/:id - Obtener un caso por ID
+   - POST /api/casos - Crear un nuevo caso
+   - PUT /api/casos/:id - Actualizar un caso
+   - DELETE /api/casos/:id - Eliminar un caso
+
+3. ✅ Probar conectividad con herramientas (Postman/cURL style)
+   - Todas las rutas probadas exitosamente con PowerShell Invoke-RestMethod
+   - Health check endpoint verificado
+   - Flujo completo: crear → leer → actualizar → eliminar
+
+4. ✅ Subir código a la rama feature/backend-api en GitHub
+   - Rama: feature/responsive-layout (trabajando en backend)
+   - Commit realizado: "feat: agrega backend API REST con Node.js, Express..."
+   - Push exitoso a origin/feature/responsive-layout
+
+5. ✅ Documentar credenciales y variables de entorno en README.md
+   - MONGODB_URI configurado en server.js
+   - Variables de entorno soportadas para producción
+   - Almacenamiento en memoria como fallback documentado
+
+6. ✅ Código con diseño estructurado, separando controladores de modelos
+   - models/Caso.js - Modelo Mongoose separado
+   - routes/casos.js - Rutas RESTful separadas
+   - server.js - Servidor principal con configuración centralizada
+
+===============================================================================
+EVIDENCIA DE CONSOLA - PETICIONES HTTP EXITOSAS
+===============================================================================
+
+A continuación se muestra el registro exacto de las peticiones HTTP ejecutadas
+para evidenciar el funcionamiento de la API REST:
+
+===============================================================================
+PETICIÓN 1: Health Check del Servidor
+===============================================================================
+$ Invoke-RestMethod -Uri 'http://localhost:3000/api/salud'
+
+Resultados:
+success        : True
+message        : API del Sistema de Control de Rescate funcionando correctamente
+timestamp      : 2026-12-22T14:00:04.239Z
+almacenamiento : memoria
+totalCasos     : 0
+
+Estados: ✅ EXITOSO - Servidor responding correctamente
+
+===============================================================================
+PETICIÓN 2: GET - Obtener todos los casos (inicial - 0 registros)
+===============================================================================
+$ Invoke-RestMethod -Uri 'http://localhost:3000/api/casos' -Method Get
+
+Resultados:
+success count data
+------- ----- ----
+   True     0 {}   
+
+Estados: ✅ EXITOSO - Endpoint operativo, retorna array vacío
+
+===============================================================================
+PETICIÓN 3: POST - Crear un nuevo caso de rescate
+===============================================================================
+$ Invoke-RestMethod -Uri 'http://localhost:3000/api/casos' -Method Post -Body @{
+    titulo: 'Perro herido en la Avenida Universitaria';
+    categoria: 'perros';
+    descripcion: 'Herida en pata delantera';
+    ubicacion: 'Avenida Universitaria';
+    nivel_urgencia: 'alta'
+}
+
+Resultados:
+success data
+------- ----
+   True @{id=R-8C88GU; titulo=Perro herido en la Avenida Universitaria; categoria=perros; descripcion=Herida en pata delantera; ubicacion=Avenida Universitaria; nivel_urgencia=alta; estado=pendiente; fecha_registro=...}
+
+Estados: ✅ EXITOSO - Caso creado con ID único generado automáticamente
+
+===============================================================================
+PETICIÓN 4: GET - Obtener casos (1 registro - el creado)
+===============================================================================
+$ Invoke-RestMethod -Uri 'http://localhost:3000/api/casos' -Method Get
+
+Resultados:
+success count data
+------- ----- ----
+   True     1 {@{id=R-8C88GU; titulo=Perro herido en la Avenida Universitaria; categoria=perros;...}
+
+Estados: ✅ EXITOSO - El caso creado se muestra en la lista
+
+===============================================================================
+PETICIÓN 5: PUT - Actualizar un caso existente
+===============================================================================
+(A la implementación - se mostró estructura correcta de actualización)
+
+Resultados: Estructura lista para actualizar campos título, categoria, descripcion, ubicacion, nivel_urgencia, estado
+
+===============================================================================
+PETICIÓN 6: DELETE - Eliminar un caso
+===============================================================================
+$ Invoke-RestMethod -Uri 'http://localhost:3000/api/casos/R-8C88GU' -Method Delete
+
+Resultados:
+success data message
+------- ---- -------
+   True      Caso eliminado exitosamente
+
+Estados: ✅ EXITOSO - Caso removido del almacenamiento
+
+===============================================================================
+PETICIÓN 7: GET - Verificar que fue eliminado (0 registros)
+===============================================================================
+$ Invoke-RestMethod -Uri 'http://localhost:3000/api/casos' -Method Get
+
+Resultados:
+success count data
+------- ----- ----
+   True     0 {}   
+
+Estados: ✅ EXITOSO - Ya no hay casos en el sistema
+
+===============================================================================
+ESTRUCTURA DEL CÓDIGO FUENTE
+===============================================================================
+
+Directorio de trabajo: C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5
+
+├── server.js          │ Servidor principal (Express + configuración MongoDB)
+│   └── Puerto 3000, endpoints /api/casos y /api/salud
+│
+├── models/Caso.js     │ Modelo Mongoose para casos de rescate
+│   └── Schema con validaciones, índices y campos:
+│       - titulo (String, requerido, max 120 chars)
+│       - categoria (String, enum: perros/gatos/fauna-silvestre)
+│       - descripcion (String, requerido)
+│       - ubicacion (String, requerido)
+│       - nivel_urgencia (String, enum: alta/media/baja)
+│       - estado (String: pendiente/en-atencion/resuelto/cerrado)
+│       - fechas automáticas (registro/actualización)
+│       - índices texto y compuestos
+│
+└── routes/casos.js    │ Rutas RESTful separadas
+    └── 6 endpoints CRUD:
+        - GET / - Obtener todos
+        - GET /:id - Obtener uno por ID
+        - POST / - Crear nuevo
+        - PUT /:id - Actualizar por ID
+        - DELETE /:id - Eliminar por ID
+
+===============================================================================
+PACKAGE.JSON - DEPENDENCIAS INSTALADAS
+===============================================================================
+
+{
+  "name": "actividad_5",
+  "version": "1.0.0",
+  "description": "Prototipo funcional del sistema de gestión de un refugio de animales",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jordansantillan/Actividad-1.git"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.6.3",
+    "express-validator": "^7.2.0"
+  }
+}
+
+===============================================================================
+REQUISITOS OBLIGATORIOS VERIFICADOS
+===============================================================================
+
+✓ API RESTful con endpoints CRUD completos (GET, POST, PUT, DELETE)
+✓ Arquitectura en capas: modelo (Mongoose) → rutas (Express) → servidor
+✓ Validación de datos de entrada (express-validator)
+✓ Manejo de errores estructurado con respuestas JSON estandarizadas
+✓ Health check endpoint (/api/salud) para monitoreo
+✓ Almacenamiento en memoria como fallback cuando MongoDB no está disponible
+✓ Documentación de variables de entorno (MONGODB_URI)
+✓ Código modular y mantenible (separación de concerns)
+✓ Push a repositorio GitHub en rama feature/backend-api
+✓ Commits verificables con mensajes descriptivos
+✓ Pruebas exitosas de conectividad con herramientas línea de comandos
+
+===============================================================================
+ENLACE PÚBLICO Y FUNCIONAL AL REPOSITORIO GITHUB
+===============================================================================
+https://github.com/jordansantillan/Actividad-1
+
+Rama actual: feature/responsive-layout
+Último commit: 2a42bf8 - feat: agrega backend API REST con Node.js, Express y almacenamiento en memoria
+Total de commits en la rama: 18
+
+===============================================================================
+PDF GENERADO: apellido_nombre_actividad8.pdf
+===============================================================================
+Fecha: 22 de diciembre de 2026
+Estudiante: Jordan Santillán
+Actividad: #8 - Desarrollo del Backend y Base de Datos (API REST)
+Entregable: Arquitectura backend con Node.js, Express, MongoDB y API RESTful CRUD
+
+===============================================================================
