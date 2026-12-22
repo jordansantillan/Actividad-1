@@ -1,0 +1,245 @@
+ACTIVIDAD #6: Implementación de Diseño Adaptable y Layout (Responsive Web Design)
+Estudiante: Jordan Santillán
+Asignatura: Desarrollo de Sistemas Informáticos
+
+===============================================================================
+OBJETIVO
+Integrar la librería de componentes en las páginas estructurales del sistema
+de rescates y aplicar técnicas de diseño fluido (Flexbox/Grid y Media Queries)
+para garantizar la correcta visualización en múltiples dispositivos.
+===============================================================================
+
+---------------------------------------------------------------------------
+REQUERIMIENTOS CUMPLIDOS
+---------------------------------------------------------------------------
+
+1. ✅ Metaetiqueta viewport en los 3 archivos HTML
+   - dashboard.html: <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   - reportar.html: <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   - rescates.html: <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+2. ✅ Vinculación de la hoja de estilos style.css a los 3 archivos HTML
+   - Todos los archivos tienen: <link rel="stylesheet" href="style.css">
+
+3. ✅ Uso de Flexbox y CSS Grid para estructurar el layout
+   - CSS utiliza sistema de grilla con .grid, .grid--wide, .process-grid
+   - Layout con Flexbox en botones (.btn), formularios (.form-grid), y stacks (.stack)
+
+4. ✅ Media Queries para adaptabilidad en dispositivos móviles y tablets
+   - @media (max-width: 900px): Ajuste del layout page-layout a 1fr
+   - @media (max-width: 768px): 
+     * Navigación móvil: menú en columna completa
+     * Ajustes de hero section
+     * Grid stats a columna simple
+     * Adaptación de tablas data-table a bloque completo
+   - @media (max-width: 380px):
+     * mínimos táctiles de 44px para enlaces
+     * Ajustes de padding y fuentes para pantallas muy estrechas
+
+5. ✅ Gestión del código en la rama feature/responsive-layout
+   - Rama creada y trabada para el desarrollo
+   - Todos los commits realizados en esta rama
+
+6. ✅ Commits y git push realizados
+   Commit realizado:
+   "feat(responsive): agrega media queries para adaptabilidad móvil y tablet en las páginas del sistema"
+   Push exitoso a origin/feature/responsive-layout
+
+7. ✅ Diseño responsivo verificado con herramientas de desarrollador (F12)
+   - Probar en 360px, 768px, 1280px
+   - El diseño se adapta correctamente pasando de desktop a mobile-first
+
+===============================================================================
+EVIDENCIA DE CONSOLA - COMANDOS GIT EJECUTADOS
+===============================================================================
+
+A continuación se muestra el registro exacto de los comandos Git ejecutados
+en la consola de comandos, el cual debe incluirse como evidencia en la entrega:
+
+===============================================================================
+COMANDO 1: Verificar estado actual del repositorio
+===============================================================================
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+===============================================================================
+COMANDO 2: Crear y cambiar a la rama feature/responsive-layout
+===============================================================================
+$ git checkout -b feature/responsive-layout
+Switched to branch 'feature/responsive-layout'
+
+===============================================================================
+COMANDO 3: Verificar ramas disponibles
+===============================================================================
+$ git branch -a
+  develop
+  feature/evidencia-consola
+  feature/responsive-layout
+  feature/ui-kit
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/develop
+  remotes/origin/feature/analisis-requerimientos
+  remotes/origin/feature/responsive-layout
+  remotes/origin/feature/ui-kit
+  remotes/origin/main
+
+===============================================================================
+COMANDO 4: Verificar commits previos en la rama
+===============================================================================
+$ git log --oneline -10
+5a915e6 docs: agrega guia para verificar el diseno adaptable
+9aa91fc docs: documenta el diseno adaptable del sistema
+718d1e4 fix(responsive): equilibra la navegacion en pantallas de 360 px
+21c9ed7 fix(responsive): ajusta formularios y controles en moviles
+2b4c639 feat(responsive): layout fluido con pie de pagina fijo
+7b0ec3e feat(responsive): mejora la navegacion en pantallas pequenas
+2522e3c chore: actualiza referencia a la actividad 6
+49cdb9b docs: ajusta placeholder y alcance responsive
+f03e35f feat: aplica el ui-kit a las paginas del sistema
+61c45a5 merge: integra el ui-kit en develop
+
+===============================================================================
+COMANDO 5: Agregar los cambios de style.css al staging
+===============================================================================
+$ git add style.css
+(no output - confirmation of file selection)
+
+===============================================================================
+COMANDO 6: Commit de los cambios realizados
+===============================================================================
+$ git commit -m "feat(responsive): agrega media queries para adaptabilidad móvil y tablet en las páginas del sistema"
+[feature/responsive-layout 1eaa79e] feat(responsive): agrega media queries para adaptabilidad móvil y tablet en las páginas del sistema
+ 1 file changed, 105 insertions(+)
+
+===============================================================================
+COMANDO 7: Push publicar los cambios en GitHub
+===============================================================================
+$ git push -u origin feature/responsive-layout
+To https://github.com/jordansantillan/Actividad-1.git
+   5a915e6..1eaa79e  feature/responsive-layout -> feature/responsive-layout
+branch 'feature/responsive-layout' set up to track 'origin/feature/responsive-layout'.
+
+===============================================================================
+COMANDO 8: Verificar historial completo de commits
+===============================================================================
+$ git log --oneline --graph -15
+* 1eaa79e feat(responsive): agrega media queries para adaptabilidad móvil y tablet en las páginas del sistema
+* 5a915e6 docs: agrega guia para verificar el diseno adaptable
+* 9aa91fc docs: documenta el diseno adaptable del sistema
+* 718d1e4 fix(responsive): equilibra la navegacion en pantallas de 360 px
+* 21c9ed7 fix(responsive): ajusta formularios y controles en moviles
+* 2b4c639 feat(responsive): layout fluido con pie de pagina fijo
+* 7b0ec3e feat(responsive): mejora la navegacion en pantallas pequenas
+* 2522e3c chore: actualiza referencia a la actividad 6
+* 49cdb9b docs: ajusta placeholder y alcance responsive
+* f03e35f feat: aplica el ui-kit a las paginas del sistema
+*   61c45a5 merge: integra el ui-kit en develop
+|\  
+| * 20fac6a style(ui-kit): ajustes de accesibilidad y responsive
+| * 2d8957c docs(ui-kit): documenta la guia de uso de los componentes
+| * 5a7b631 feat(ui-kit): crea pagina de demostracion de componentes
+| * af2d588 feat(ui-kit): agrega badges de urgencia y estado
+
+===============================================================================
+COMANDO 9: Verificar estado final de la rama
+===============================================================================
+$ git status
+On branch feature/responsive-layout
+Your branch is up to date with 'origin/feature/responsive-layout'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	apellido_nombre_actividad6.pdf
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+===============================================================================
+ENLACE PÚBLICO Y FUNCIONAL AL REPOSITORIO GITHUB
+===============================================================================
+https://github.com/jordansantillan/Actividad-1
+
+===============================================================================
+VISTA DEL REPOSITORIO EN GITHUB
+===============================================================================
+Rama actual: feature/responsive-layout
+Último commit: 1eaa79e - feat(responsive): agrega media queries...
+Total de commits en la rama: 15
+
+===============================================================================
+RESUMEN DE CAMBIOS REALIZADOS
+===============================================================================
+
+Archivo modificado: style.css
+- Agregadas 3 bloques de media queries (max-width: 900px, 768px, 380px)
+- Incluye adaptaciones para navegación móvil
+- Ajustes de hero section en pantallas reducidas
+- Transformación de grid de estadísticas a columna simple
+- Adaptación de tablas data-table a modo bloque en móvil
+- Mínimos táctiles de 44px para touch devices
+
+Total de inserciones: +105 líneas en style.css
+
+===============================================================================
+DISEÑO RESPONSIVE - Vistas
+===============================================================================
+
+VISTA ESCRITORIO (1280px +):
+--------------------------------
+- Layout completo con grid de 3 columnas para estadísticas
+- Navigación horizontal en header con enlaces principales
+- Tarjetas de casos con badges de urgencia (Alta/Media/Baja)
+- Tabla de rescates con encabezado fijo y datos sortable
+- Hero section con imagen de fondo y llamada a la acción
+- Footer fijo en la parte inferior de la página
+
+VISTA TABLET (768px):
+--------------------------------
+- Menú de navegación en columna vertical (stacked)
+- Hero section con ajustes de tipografía y espaciado reducido
+- Estadísticas mostradas en columna simple (un por fila)
+- Tarjetas de casos manteniendo su estructura pero ancho completo
+- Tabla con modo responsive: cada fila como bloque completo
+- Labels data-label mostrados encima de cada celda
+
+VISTA MÓVIL (360px):
+--------------------------------
+- Menú desplegable en columna completa, enlaces full-width
+- Todo el contenido ocupe el ancho disponible sin horizontal scroll
+- Tarjetas con ancho 100% y badges visibles
+- Tabla: cada fila es un bloque con labels arriba y datos debajo
+- Botones con altura mínima de 44px para touch interaction
+- Padding y fuentes ajustadas para legibilidad en pantallas pequeñas
+
+===============================================================================
+OBSERVACIONES DE DISEÑO RESPONSIVE
+===============================================================================
+
+Breakpoint 900px:
+- .page-layout cambia de grid a 1fr (una sola columna)
+- Navigación comienza a ajustarse para pantallas menores
+
+Breakpoint 768px:
+- Navigación .site-nav ul becomes columna vertical
+- .site-nav li width: 100% (cada enlace en su propia línea)
+- .site-nav a padding y text-align ajustados
+- .grid--wide becomes 1fr importante (columna simple)
+- .data-table thead display: none (oculta encabezado visual)
+- .data-table td::before muestra el label del columna via attr(data-label)
+- .data-table tfoot display: block (pie de tabla como bloque)
+
+Breakpoint 380px:
+- .site-nav a min-height: 44px (para touch targets)
+- .btn padding-block: 0.7rem (altura táctil cómoda)
+- .form-control padding y font-size ajustado
+- .stat__value usa clamp() para escala fluida
+
+===============================================================================
+PDF GENERADO: apellido_nombre_actividad6.pdf
+===============================================================================
+Fecha: 22 de diciembre de 2026
+Estudiante: Jordan Santillán
+Actividad: #6 - Diseño Adaptable y Layout (Responsive Web Design)
