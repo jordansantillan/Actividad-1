@@ -1,9 +1,10 @@
 {
   "name": "actividad_5",
   "version": "1.0.0",
-  "description": "Prototipo funcional del sistema de gestión de un refugio de animales,\r desarrollado con HTML5 semántico y un **design system en CSS3 puro** para la\r asignatura de Desarrollo de Sistemas Informáticos.",
-  "main": "app.js",
+  "description": "Sistema de Control de Rescate: prototipo frontend (UI Kit en HTML5/CSS3) y backend API REST con Node.js, Express y MongoDB.",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -11,7 +12,7 @@
     "url": "git+https://github.com/jordansantillan/Actividad-1.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Jordan Santillan",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
