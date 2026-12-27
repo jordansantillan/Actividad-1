@@ -1,0 +1,190 @@
+<section class="hero" aria-labelledby="inicio-title">
+  <div class="container">
+    <p class="section__eyebrow">Panel de control</p>
+    <h1 id="inicio-title">Bienvenido al Refugio Huellitas</h1>
+    <p class="lead hero__lead">
+      Somos un centro dedicado al rescate, la rehabilitación y la adopción de animales en
+      situación de abandono. Esta aplicación consulta en tiempo real la API REST del Sistema de
+      Control de Rescate para mostrar la información actualizada.
+    </p>
+
+    <div class="cluster hero__actions">
+      <a class="btn btn--primary btn--lg" routerLink="/reportar">Reportar un rescate</a>
+      <a class="btn btn--outline btn--lg" routerLink="/rescates">Ver casos registrados</a>
+    </div>
+
+    <div class="cluster hero__tags">
+      <span class="badge badge--success">{{ total() }} casos registrados</span>
+      <span class="badge badge--info">{{ enAtencion() }} en atención</span>
+      <span class="badge badge--alta">{{ urgentes() }} urgentes activos</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="resumen-title">
+  <div class="container">
+    <header class="section__header">
+      <p class="section__eyebrow">Resumen</p>
+      <h2 class="section__title" id="resumen-title">El refugio en cifras</h2>
+      <p class="section__description">
+        Datos obtenidos en vivo desde <code>GET /api/casos</code>. Las cifras se actualizan cada
+        vez que registras, editas o eliminas un caso.
+      </p>
+    </header>
+
+    @if (error()) {
+      <div class="alert alert--error" role="alert">
+        <span>{{ error() }}</span>
+        <button class="btn btn--outline btn--sm" type="button" (click)="cargar()">
+          Reintentar
+        </button>
+      </div>
+    }
+
+    <div class="grid">
+      <article class="panel stat">
+        <span class="stat__icon" aria-hidden="true">🐾</span>
+        <p class="stat__value">{{ total() }}</p>
+        <h3 class="stat__label">Casos registrados</h3>
+        <p class="stat__text">Total de rescates almacenados actualmente en la base de datos.</p>
+      </article>
+
+      <article class="panel stat stat--info">
+        <span class="stat__icon" aria-hidden="true">🩺</span>
+        <p class="stat__value">{{ enAtencion() }}</p>
+        <h3 class="stat__label">En atención</h3>
+        <p class="stat__text">Casos que el equipo veterinario está evaluando o tratando.</p>
+      </article>
+
+      <article class="panel stat stat--warning">
+        <span class="stat__icon" aria-hidden="true">⚠️</span>
+        <p class="stat__value">{{ urgentes() }}</p>
+        <h3 class="stat__label">Urgentes activos</h3>
+        <p class="stat__text">
+          Casos con urgencia alta que aún no han sido resueltos ni cerrados.
+        </p>
+      </article>
+
+      <article class="panel stat stat--success">
+        <span class="stat__icon" aria-hidden="true">✅</span>
+        <p class="stat__value">{{ resueltos() }}</p>
+        <h3 class="stat__label">Resueltos</h3>
+        <p class="stat__text">Casos recuperados y cerrados, listos para adopción o liberación.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="api-title">
+  <div class="container page-layout">
+    <div class="stack">
+      <header class="section__header">
+        <p class="section__eyebrow">Integración</p>
+        <h2 class="section__title" id="api-title">Estado de la API REST</h2>
+        <p class="section__description">
+          La SPA se comunica con el backend de la Actividad 8 mediante <code>HttpClient</code>.
+          Este panel consulta el endpoint de salud para confirmar que el servicio está en línea.
+        </p>
+      </header>
+
+      @if (salud(); as estado) {
+        <div class="panel stack">
+          <div class="cluster">
+            <span class="badge badge--success">API en línea</span>
+            <span class="badge badge--info">Base de datos: {{ estado.baseDatos }}</span>
+          </div>
+          <p>{{ estado.message }}</p>
+          <p class="text-small text-muted">
+            Última verificación: {{ formatearFechaHora(estado.timestamp) }}
+          </p>
+        </div>
+      } @else {
+        <div class="panel stack">
+          <div class="cluster">
+            <span class="badge badge--danger">Sin conexión</span>
+          </div>
+          <p>
+            No se pudo consultar <code>GET /api/salud</code>. Verifica que el backend esté
+            encendido y que la URL configurada sea correcta.
+          </p>
+        </div>
+      }
+    </div>
+
+    <aside class="panel stack" aria-labelledby="endpoints-title">
+      <h2 class="form-section-title" id="endpoints-title">Endpoints consumidos</h2>
+      <ul class="tip-list">
+        <li><code>GET /api/salud</code> · estado del servicio</li>
+        <li><code>GET /api/casos</code> · listar casos</li>
+        <li><code>POST /api/casos</code> · registrar un caso</li>
+        <li><code>PUT /api/casos/:id</code> · actualizar un caso</li>
+        <li><code>DELETE /api/casos/:id</code> · eliminar un caso</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="recientes-title">
+  <div class="container">
+    <header class="section__header">
+      <p class="section__eyebrow">Seguimiento</p>
+      <h2 class="section__title" id="recientes-title">Casos recientes</h2>
+      <p class="section__description">
+        Los últimos tres casos registrados en el sistema. Para ver el listado completo, entra a
+        «Ver rescates».
+      </p>
+    </header>
+
+    @if (cargando()) {
+      <div class="panel loading-panel">Cargando casos desde la API...</div>
+    } @else if (recientes().length === 0) {
+      <div class="empty-state">
+        <strong>Aún no hay casos registrados</strong>
+        <p>Registra el primer rescate para verlo aquí y en el listado.</p>
+        <div class="cluster section__footer" style="justify-content: center">
+          <a class="btn btn--primary" routerLink="/reportar">Reportar rescate</a>
+        </div>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (caso of recientes(); track idDeCaso(caso)) {
+          <article class="card">
+            <div
+              [class]="'card__media ' + categoriaMedia[caso.categoria]"
+              role="img"
+              [attr.aria-label]="'Ilustración de ' + categoriaLabel[caso.categoria]"
+            >
+              {{ categoriaIcono[caso.categoria] }}
+            </div>
+            <div class="card__body">
+              <div class="cluster">
+                <span [class]="'badge ' + urgenciaBadge[caso.nivel_urgencia]">
+                  Urgencia {{ urgenciaLabel[caso.nivel_urgencia] }}
+                </span>
+                <span [class]="'badge ' + estadoBadge[caso.estado]">
+                  {{ estadoLabel[caso.estado] }}
+                </span>
+              </div>
+              <h3 class="card__title">{{ caso.titulo }}</h3>
+              <p class="card__meta">
+                <span>{{ categoriaLabel[caso.categoria] }}</span> ·
+                <span>📍 {{ caso.ubicacion }}</span>
+              </p>
+              <p class="card__text">{{ caso.descripcion }}</p>
+            </div>
+            <div class="card__footer">
+              <span class="text-small text-muted">
+                {{ idDeCaso(caso) }} · {{ formatearFecha(caso.fecha_registro) }}
+              </span>
+              <a class="btn btn--outline btn--sm" routerLink="/rescates">Ver ficha</a>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="cluster section__footer">
+        <a class="btn btn--primary" routerLink="/rescates">Ver todos los casos</a>
+      </div>
+    }
+  </div>
+</section>
