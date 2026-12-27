@@ -1,0 +1,276 @@
+{
+  "info": {
+    "_postman_id": "8f2c1a7e-4b3d-4f6a-9c1e-8a7b6c5d4e3f",
+    "name": "Actividad 8 - API REST Sistema de Control de Rescate",
+    "description": "Coleccion de pruebas para los endpoints CRUD del backend de la Actividad 8.\n\nInstrucciones:\n1. Iniciar el servidor con: npm start\n2. Importar esta coleccion en Postman (File > Import).\n3. Ejecutar las peticiones en orden: Salud, Crear caso, Listar casos, Obtener por ID, Actualizar caso y Eliminar caso.\n\nLa variable {{baseUrl}} apunta a http://localhost:3000/api\nLa variable {{casoId}} se completa automaticamente al crear un caso.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "casoId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Salud - GET /api/salud",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Base de datos activa', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/salud",
+          "host": ["{{baseUrl}}"],
+          "path": ["salud"]
+        },
+        "description": "Verifica que el servidor y la base de datos esten operativos."
+      }
+    },
+    {
+      "name": "2. Crear caso - POST /api/casos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Caso creado con ID', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "  pm.expect(json.data._id).to.be.a('string');",
+              "  pm.collectionVariables.set('casoId', json.data._id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Perro herido en la Avenida Universitaria\",\n  \"categoria\": \"perros\",\n  \"descripcion\": \"Herida en pata delantera, requiere atencion veterinaria\",\n  \"ubicacion\": \"Avenida Universitaria, Portoviejo\",\n  \"nivel_urgencia\": \"alta\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/casos",
+          "host": ["{{baseUrl}}"],
+          "path": ["casos"]
+        },
+        "description": "Crea un nuevo caso de rescate. El ID devuelto se guarda en {{casoId}}."
+      }
+    },
+    {
+      "name": "3. Listar casos - GET /api/casos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Lista de casos', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "  pm.expect(json.data).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/casos",
+          "host": ["{{baseUrl}}"],
+          "path": ["casos"]
+        },
+        "description": "Obtiene todos los casos de rescate almacenados en MongoDB."
+      }
+    },
+    {
+      "name": "4. Obtener caso por ID - GET /api/casos/:id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Caso encontrado', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.data._id).to.eql(pm.collectionVariables.get('casoId'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/casos/{{casoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["casos", "{{casoId}}"]
+        },
+        "description": "Obtiene un caso por su ID de MongoDB."
+      }
+    },
+    {
+      "name": "5. Actualizar caso - PUT /api/casos/:id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Caso actualizado', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.data.estado).to.eql('en-atencion');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"en-atencion\",\n  \"nivel_urgencia\": \"media\",\n  \"descripcion\": \"Herida en pata delantera, en tratamiento veterinario\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/casos/{{casoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["casos", "{{casoId}}"]
+        },
+        "description": "Actualiza parcialmente un caso existente."
+      }
+    },
+    {
+      "name": "6. Eliminar caso - DELETE /api/casos/:id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Caso eliminado', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/casos/{{casoId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["casos", "{{casoId}}"]
+        },
+        "description": "Elimina un caso por su ID."
+      }
+    },
+    {
+      "name": "7. Validacion - POST /api/casos (datos invalidos)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Errores de validacion', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(false);",
+              "  pm.expect(json.errors).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"\",\n  \"categoria\": \"invalida\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/casos",
+          "host": ["{{baseUrl}}"],
+          "path": ["casos"]
+        },
+        "description": "Verifica que el middleware de validacion rechace datos incorrectos con HTTP 400."
+      }
+    }
+  ]
+}

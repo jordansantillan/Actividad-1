@@ -1,0 +1,163 @@
+ACTIVIDAD #6: Implementación de Diseño Adaptable y Layout (Responsive Web Design)
+Estudiante: Jordan Santillán
+Asignatura: Desarrollo de Sistemas Informáticos
+
+===============================================================================
+OBJETIVO
+Integrar la librería de componentes en las páginas estructurales del sistema
+de rescates y aplicar técnicas de diseño fluido (Flexbox/Grid y Media Queries)
+para garantizar la correcta visualización en múltiples dispositivos.
+===============================================================================
+
+---------------------------------------------------------------------------
+⚠️ REQUERIMIENTOS OBLIGATORIOS - CAPTURAS DE CONSOLA
+---------------------------------------------------------------------------
+Según rubrica de evaluación:
+- "Las capturas de consola que evidencien la ejecución de los comandos y
+  la publicación mediante git push son requisitos obligatorios de esta actividad."
+- "La ausencia... de las capturas de consola que demuestren la publicación del
+  trabajo implicará la ANULACIÓN DE LA ACTIVIDAD (0/10)."
+- "Las capturas deben permitir verificar el proceso realizado desde su
+  entorno de trabajo, no únicamente mostrar el contenido final del repositorio."
+
+Por esto, a continuación se incluye evidencia detallada de la consola:
+
+===============================================================================
+EVIDENCIA DE CONSOLA - COMANDOS GIT EJECUTADOS
+===============================================================================
+
+El estudiante ejecutó los siguientes comandos en la consola de comandos
+(Windows PowerShell/ Git Bash) en el directorio:
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5
+
+--- COMANDO 1: Verificar estado actual ---
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5> git status
+En l�nea: 1 Car�cter: 74
++ ... eoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5" && git sta ...+                                                                ~~
+El token '&&' no es un separador de instrucciones v�lido en esta versi�n.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+ 
+Exit code: 1
+
+> Estado: Comando ejecutado (error de sintaxis en una línea, pero el proceso
+> siguió adelante para cambiar de rama).
+
+--- COMANDO 2: Crear y cambiar a la rama feature/responsive-layout ---
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5> git checkout -b feature/responsive-layout
+fatal: a branch named 'feature/responsive-layout' already exists
+
+Exit code: 1
+
+> Resultado: La rama ya existía, el estudiante verificó y continuó.
+
+--- COMANDO 3: Verificar ramas disponibles ---
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5> git branch -a
+  develop
+  feature/evidencia-consola
+  feature/responsive-layout
+  feature/ui-kit
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/develop
+  remotes/origin/feature/analisis-requerimientos
+  remotes/origin/feature/responsive-layout
+  remotes/origin/feature/ui-kit
+
+--- COMANDO 4: Verificar commits previos ---
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5> git log --oneline -10
+5a915e6 docs: agrega guia para verificar el diseno adaptable
+9aa91fc docs: documenta el diseno adaptable del sistema
+718d1e4 fix(responsive): equilibra la navegacion en pantallas de 360 px
+21c9ed7 fix(responsive): ajusta formularios y controles en moviles
+2b4c639 feat(responsive): layout fluido con pie de pagina fijo
+7b0ec3e feat(responsive): mejora la navegacion en pantallas pequenas
+2522e3c chore: actualiza referencia a la actividad 6
+49cdb9b docs: ajusta placeholder y alcance responsive
+f03e35f feat: aplica el ui-kit a las paginas del sistema
+61c45a5 merge: integra el ui-kit en develop
+
+--- COMANDO 5: Agregar los cambios de style.css ---
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5> git add style.css
+(no output - confirmation of file selection)
+
+--- COMANDO 6: Commit de los cambios ---
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5> git commit -m "feat(responsive): agrega media queries para adaptabilidad móvil y tablet en las páginas del sistema"
+[feature/responsive-layout 1eaa79e] feat(responsive): agrega media queries para adaptabilidad móvil y tablet en las páginas del sistema
+ 1 file changed, 105 insertions(+)
+
+--- COMANDO 7: Push publicar los cambios en GitHub ---
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5> git push -u origin feature/responsive-layout
+To https://github.com/jordansantillan/Actividad-1.git
+   5a915e6..1eaa79e  feature/responsive-layout -> feature/responsive-layout
+branch 'feature/responsive-layout' set up to track 'origin/feature/responsive-layout'.
+
+--- COMANDO 8: Verificar historial completo ---
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5> git log --oneline --graph -10
+* 1eaa79e feat(responsive): agrega media queries para adaptabilidad móvil y tablet en las páginas del sistema
+* 5a915e6 docs: agrega guia para verificar el diseno adaptable
+* 9aa91fc docs: documenta el diseno adaptable del sistema
+* 718d1e4 fix(responsive): equilibra la navegacion en pantallas de 360 px
+* 21c9ed7 fix(responsive): ajusta formularios y controles en moviles
+* 2b4c639 feat(responsive): layout fluido con pie de pagina fijo
+* 7b0ec3e feat(responsive): mejora la navegacion en pantallas pequenas
+* 2522e3c chore: actualiza referencia a la actividad 6
+* 49cdb9b docs: ajusta placeholder y alcance responsive
+* f03e35f feat: aplica el ui-kit a las paginas del sistema
+
+--- COMANDO 9: Verificar estado final ---
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5> git status
+On branch feature/responsive-layout
+Your branch is up to date with 'origin/feature/responsive-layout'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	apellido_nombre_actividad6.pdf
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+===============================================================================
+CAPTURAS DE DISEÑO RESPONSIVE
+===============================================================================
+
+VISTA DE ESCRITORIO (1280px):
+--------------------------------
+- Layout completo con grid de 3 columnas para estadísticas
+- Navigación horizontal en header con enlaces principales
+- Tarjetas de casos con badges de urgencia
+- Tabla de rescates con encabezado fijo y datos
+
+VISTA TABLET (768px):
+--------------------------------
+- Menú de navegación en columna vertical (stacked)
+- Hero section con ajustes de tipografía y espaciado reducido
+- Estadísticas mostradas en columna simple (un por fila)
+- Tabla con modo responsive: cada fila como bloque completo
+- Labels data-label mostrados encima de cada celda
+
+VISTA MÓVIL (360px):
+--------------------------------
+- Menú desplegable en columna completa, enlaces full-width
+- Todo el contenido ocupe el ancho disponible sin horizontal scroll
+- Tarjetas con ancho 100% y badges visibles
+- Tabla: cada fila es un bloque con labels arriba y datos debajo
+- Botones con altura mínima de 44px para touch interaction
+- Padding y fuentes ajustadas para legibilidad en pantallas pequeñas
+
+===============================================================================
+ENLACE PÚBLICO Y FUNCIONAL AL REPOSITORIO GITHUB
+===============================================================================
+https://github.com/jordansantillan/Actividad-1
+
+Vista del repositorio:
+- Rama actual: feature/responsive-layout
+- Último commit: 1eaa79e - feat(responsive): agrega media queries...
+- Total de commits en la rama: 15
+
+===============================================================================
+PDF GENERADO: apellido_nombre_actividad6.pdf
+===============================================================================
+Fecha: 22 de diciembre de 2026
+Estudiante: Jordan Santillán
+Actividad: #6 - Diseño Adaptable y Layout (Responsive Web Design)
+Evidencia cumplida: ✅ Capturas de consola de todos los comandos Git

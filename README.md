@@ -254,6 +254,161 @@ Además:
 4. Comprueba que no aparece desplazamiento horizontal y que la navegación,
    las tarjetas y la tabla se adaptan sin perder contenido.
 
+---
+
+## Backend — API REST (Actividad 8)
+
+El servidor está construido con **Node.js + Express** y usa **MongoDB (Mongoose)** como base de datos. Expone una API RESTful con operaciones CRUD completas para los casos de rescate.
+
+### Estructura del backend
+
+```
+├── server.js                      # Servidor Express y configuración general
+├── config/
+│   └── database.js                # Conexión a MongoDB (Mongoose)
+├── models/
+│   └── Caso.js                    # Modelo de datos (schema Mongoose)
+├── controllers/
+│   └── casosController.js         # Lógica de negocio CRUD (controlador)
+├── middlewares/
+│   └── validarCaso.js             # Validación de datos de entrada
+├── routes/
+│   └── casos.js                   # Definición de rutas RESTful
+├── postman/
+│   └── Actividad8_API_Rescate.postman_collection.json
+├── .env.example                   # Plantilla de variables de entorno (sin credenciales reales)
+├── package.json                   # Dependencias y scripts
+└── README.md
+```
+
+La arquitectura separa **modelos** (`models/`), **controladores** (`controllers/`) y **rutas** (`routes/`), cumpliendo con el diseño estructurado solicitado.
+
+### Requisitos
+
+- Node.js 18 o superior
+- npm
+- MongoDB local o MongoDB Atlas (opcional: si no hay MongoDB, la API usa almacenamiento en memoria como respaldo)
+
+### Variables de entorno / credenciales de conexión
+
+El servidor lee la configuración desde variables de entorno (con valores por defecto):
+
+| Variable | Valor por defecto | Descripción |
+|---|---|---|
+| `PORT` | `3000` | Puerto en el que escucha el servidor |
+| `MONGODB_URI` | `mongodb://localhost:27017/sistema-rescate` | Cadena de conexión a MongoDB |
+
+**Ejemplo para MongoDB Atlas (credenciales):**
+
+```
+MONGODB_URI=mongodb+srv://usuario:contrasena@cluster0.mongodb.net/sistema-rescate?retryWrites=true&w=majority
+PORT=3000
+```
+
+> Nota: no se deben subir credenciales reales al repositorio. Use variables de entorno de su sistema o un archivo `.env` (no versionado, incluido en `.gitignore`). El archivo `.env.example` del repositorio sirve como plantilla.
+
+En Windows (PowerShell):
+
+```powershell
+$env:MONGODB_URI = "mongodb://localhost:27017/sistema-rescate"
+$env:PORT = "3000"
+npm start
+```
+
+Con Node.js 20 o superior también puede cargar el archivo `.env` directamente:
+
+```bash
+node --env-file=.env server.js
+```
+
+En Linux/macOS:
+
+```bash
+MONGODB_URI="mongodb://localhost:27017/sistema-rescate" PORT=3000 npm start
+```
+
+Si no hay un servidor MongoDB disponible, la API inicia en modo de respaldo con almacenamiento en memoria y lo indica en `/api/salud` (`baseDatos: "memoria (fallback)"`).
+
+### Instalación y ejecución
+
+```bash
+npm install
+npm start
+```
+
+El servidor queda disponible en `http://localhost:3000`.
+
+### Endpoints RESTful
+
+| Método | Ruta | Descripción | Código exitoso |
+|---|---|---|---|
+| GET | `/api/casos` | Obtener todos los casos | 200 |
+| GET | `/api/casos/:id` | Obtener un caso por ID | 200 |
+| POST | `/api/casos` | Crear un nuevo caso | 201 |
+| PUT | `/api/casos/:id` | Actualizar un caso | 200 |
+| DELETE | `/api/casos/:id` | Eliminar un caso | 200 |
+| GET | `/api/salud` | Health check del servidor | 200 |
+| GET | `/api/docs` | Documentación de la API | 200 |
+
+### Ejemplo de peticiones (cURL / Postman)
+
+**Crear un caso (POST):**
+
+```bash
+curl -X POST http://localhost:3000/api/casos ^
+  -H "Content-Type: application/json" ^
+  -d "{\"titulo\":\"Perro herido en la Avenida Universitaria\",\"categoria\":\"perros\",\"descripcion\":\"Herida en pata delantera\",\"ubicacion\":\"Avenida Universitaria\",\"nivel_urgencia\":\"alta\"}"
+```
+
+**Listar casos (GET):**
+
+```bash
+curl http://localhost:3000/api/casos
+```
+
+**Actualizar un caso (PUT):**
+
+```bash
+curl -X PUT http://localhost:3000/api/casos/R-001 ^
+  -H "Content-Type: application/json" ^
+  -d "{\"estado\":\"resuelto\"}"
+```
+
+**Eliminar un caso (DELETE):**
+
+```bash
+curl -X DELETE http://localhost:3000/api/casos/R-001
+```
+
+> En Windows PowerShell se recomienda usar `curl.exe` y enviar el cuerpo JSON desde un archivo con `--data-binary "@caso.json"` para evitar problemas de comillas.
+
+### Colección Postman
+
+El repositorio incluye la colección lista para importar en Postman:
+
+```
+postman/Actividad8_API_Rescate.postman_collection.json
+```
+
+Pasos: abrir Postman → **Import** → seleccionar el archivo → ejecutar las peticiones en orden (Salud, Crear caso, Listar casos, Obtener por ID, Actualizar caso, Eliminar caso y Validación). La colección guarda automáticamente el `_id` del caso creado en la variable `{{casoId}}` y valida los códigos de respuesta esperados (200, 201 y 400).
+
+### Modelo de datos (Caso)
+
+```js
+{
+  titulo:          String,   // obligatorio, máx. 120 caracteres
+  categoria:       String,   // 'perros' | 'gatos' | 'fauna-silvestre'
+  descripcion:     String,   // obligatorio
+  ubicacion:       String,   // obligatorio
+  nivel_urgencia:  String,   // 'alta' | 'media' | 'baja'
+  estado:          String,   // 'pendiente' | 'en-atencion' | 'resuelto' | 'cerrado'
+  fecha_registro:  Date,     // automático
+  fecha_actualizacion: Date  // automático
+}
+```
+
+---
+
 ## Autor
 
 Jordan Santillán — Universidad Técnica de Manabí

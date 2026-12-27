@@ -5,3 +5,7 @@ desktop.ini
 *.tmp
 PLAN.md
 ~$*
+node_modules/
+.env
+.env.*
+!.env.example

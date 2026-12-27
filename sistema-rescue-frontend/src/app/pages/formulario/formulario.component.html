@@ -1,0 +1,245 @@
+<section class="hero hero--page" aria-labelledby="reportar-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/dashboard">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ modoEdicion() ? 'Editar caso' : 'Reportar rescate' }}</span>
+    </nav>
+    <p class="section__eyebrow">{{ modoEdicion() ? 'Actualizar caso' : 'Nuevo caso' }}</p>
+    <h1 id="reportar-title">
+      {{ modoEdicion() ? 'Editar un caso de rescate' : 'Reportar un rescate' }}
+    </h1>
+    <p class="lead hero__lead">
+      Completa la información del animal para que nuestro equipo pueda evaluar el caso y coordinar
+      la atención. Los campos marcados con <span class="form-label__required">*</span> son
+      obligatorios y se envían directamente a la API REST.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container page-layout">
+    @if (cargandoEdicion()) {
+      <div class="panel loading-panel">Cargando caso desde la API...</div>
+    } @else {
+      <form class="stack" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+        <section class="panel stack" aria-labelledby="datos-animal">
+          <div class="stack stack--sm">
+            <h2 class="form-section-title" id="datos-animal">Datos del animal</h2>
+            <p class="form-section-description">
+              Identifica el caso y la especie para asignar el protocolo correcto.
+            </p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="titulo">
+                Título del caso o nombre provisional
+                <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="form-control"
+                type="text"
+                id="titulo"
+                formControlName="titulo"
+                placeholder="Ej.: Perro herido en la Avenida Universitaria"
+                maxlength="120"
+                autocomplete="off"
+                aria-describedby="titulo-ayuda"
+                [class.is-invalid]="campoInvalido('titulo')"
+              />
+              <p class="form-hint" id="titulo-ayuda">
+                Usa una frase breve que permita identificar el caso rápidamente.
+              </p>
+              @if (campoInvalido('titulo')) {
+                <p class="form-error" role="alert">
+                  @if (form.controls.titulo.hasError('required')) {
+                    El título es obligatorio.
+                  } @else if (form.controls.titulo.hasError('maxlength')) {
+                    El título no puede superar los 120 caracteres.
+                  }
+                </p>
+              }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="categoria">
+                Categoría
+                <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <select
+                class="form-control"
+                id="categoria"
+                formControlName="categoria"
+                [class.is-invalid]="campoInvalido('categoria')"
+              >
+                <option value="" disabled>Selecciona una categoría</option>
+                <option value="perros">Perros</option>
+                <option value="gatos">Gatos</option>
+                <option value="fauna-silvestre">Fauna silvestre</option>
+              </select>
+              @if (campoInvalido('categoria')) {
+                <p class="form-error" role="alert">Selecciona una categoría.</p>
+              }
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ubicacion">
+                Ubicación
+                <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="form-control"
+                type="text"
+                id="ubicacion"
+                formControlName="ubicacion"
+                placeholder="Ej.: Avenida Universitaria y Av. Central"
+                autocomplete="off"
+                [class.is-invalid]="campoInvalido('ubicacion')"
+              />
+              @if (campoInvalido('ubicacion')) {
+                <p class="form-error" role="alert">La ubicación es obligatoria.</p>
+              }
+            </div>
+
+            @if (modoEdicion()) {
+              <div class="form-group">
+                <label class="form-label" for="estado">Estado del caso</label>
+                <select class="form-control" id="estado" formControlName="estado">
+                  <option value="pendiente">Pendiente</option>
+                  <option value="en-atencion">En atención</option>
+                  <option value="resuelto">Resuelto</option>
+                  <option value="cerrado">Cerrado</option>
+                </select>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="panel stack" aria-labelledby="urgencia-title">
+          <div class="stack stack--sm">
+            <h2 class="form-section-title" id="urgencia-title">Nivel de urgencia médica</h2>
+            <p class="form-section-description">
+              Selecciona la opción que mejor describa el estado del animal.
+            </p>
+          </div>
+
+          <fieldset class="urgency-fieldset">
+            <legend class="visually-hidden">Nivel de urgencia médica</legend>
+
+            <div class="urgency-grid">
+              <label class="urgency-option urgency-option--alta">
+                <input type="radio" formControlName="nivel_urgencia" value="alta" />
+                <span class="urgency-option__title">Alta</span>
+                <span class="urgency-option__text">
+                  Riesgo de vida, heridas graves o peligro inmediato.
+                </span>
+              </label>
+
+              <label class="urgency-option urgency-option--media">
+                <input type="radio" formControlName="nivel_urgencia" value="media" />
+                <span class="urgency-option__title">Media</span>
+                <span class="urgency-option__text">
+                  Necesita atención pronta, pero puede esperar unas horas.
+                </span>
+              </label>
+
+              <label class="urgency-option urgency-option--baja">
+                <input type="radio" formControlName="nivel_urgencia" value="baja" />
+                <span class="urgency-option__title">Baja</span>
+                <span class="urgency-option__text">
+                  Animal estable que requiere evaluación y resguardo.
+                </span>
+              </label>
+            </div>
+
+            @if (campoInvalido('nivel_urgencia')) {
+              <p class="form-error" role="alert" style="margin-top: var(--space-3)">
+                Selecciona un nivel de urgencia.
+              </p>
+            }
+          </fieldset>
+        </section>
+
+        <section class="panel stack" aria-labelledby="descripcion-title">
+          <div class="stack stack--sm">
+            <h2 class="form-section-title" id="descripcion-title">Descripción del caso</h2>
+            <p class="form-section-description">
+              Cuéntanos qué observaste para que el equipo llegue preparado.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="descripcion">
+              Estado en que se encontró al animal
+              <span class="form-label__required" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              class="form-control"
+              id="descripcion"
+              formControlName="descripcion"
+              rows="6"
+              maxlength="800"
+              placeholder="Describe heridas, ubicación exacta, comportamiento y cualquier detalle que ayude al rescate..."
+              aria-describedby="descripcion-ayuda"
+              [class.is-invalid]="campoInvalido('descripcion')"
+            ></textarea>
+            <p class="form-hint" id="descripcion-ayuda">
+              Incluye referencias de la ubicación y evita acercarte si el animal está asustado o
+              herido.
+            </p>
+            @if (campoInvalido('descripcion')) {
+              <p class="form-error" role="alert">La descripción es obligatoria.</p>
+            }
+          </div>
+        </section>
+
+        @if (errorServidor()) {
+          <div class="alert alert--error" role="alert">{{ errorServidor() }}</div>
+        }
+
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit" [disabled]="enviando()">
+            {{
+              enviando()
+                ? 'Guardando...'
+                : modoEdicion()
+                  ? 'Actualizar caso'
+                  : 'Registrar rescate'
+            }}
+          </button>
+          <button class="btn btn--secondary" type="button" (click)="limpiar()" [disabled]="enviando()">
+            {{ modoEdicion() ? 'Restablecer' : 'Limpiar formulario' }}
+          </button>
+          <a class="btn btn--ghost" routerLink="/rescates">Cancelar</a>
+        </div>
+
+        <p class="text-small text-muted">
+          Los datos se envían mediante HTTP a la API REST de la Actividad 8
+          (<code>{{ modoEdicion() ? 'PUT' : 'POST' }} /api/casos</code>).
+        </p>
+      </form>
+    }
+
+    <aside class="page-aside" aria-label="Información de ayuda">
+      <section class="panel stack" aria-labelledby="antes-title">
+        <h2 class="form-section-title" id="antes-title">Antes de reportar</h2>
+        <ul class="tip-list">
+          <li>Observa al animal desde una distancia segura.</li>
+          <li>Anota la ubicación exacta y una referencia cercana.</li>
+          <li>No intentes manipular fauna silvestre sin apoyo.</li>
+          <li>Describe el estado del animal con el mayor detalle posible.</li>
+        </ul>
+      </section>
+
+      <section class="panel aside-panel--warning stack" aria-labelledby="emergencia-title">
+        <h3 id="emergencia-title">¿Es una emergencia?</h3>
+        <p>
+          Si el animal representa un peligro inmediato para las personas o para él mismo, comunícate
+          primero con los servicios de emergencia.
+        </p>
+        <a class="btn btn--danger btn--sm" href="tel:911">Llamar al 911</a>
+      </section>
+    </aside>
+  </div>
+</section>

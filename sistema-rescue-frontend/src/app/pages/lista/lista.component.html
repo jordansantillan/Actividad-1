@@ -1,0 +1,206 @@
+<section class="hero hero--page" aria-labelledby="rescates-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/dashboard">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span>Ver rescates</span>
+    </nav>
+    <p class="section__eyebrow">Registro</p>
+    <h1 id="rescates-title">Rescates registrados</h1>
+    <p class="lead hero__lead">
+      Consulta los casos almacenados en la API REST, del más reciente al más antiguo. Puedes buscar
+      por código, título, ubicación o categoría y filtrar por urgencia, estado o categoría.
+    </p>
+    <div class="cluster hero__actions">
+      <a class="btn btn--primary" routerLink="/reportar">Registrar nuevo rescate</a>
+      <button class="btn btn--outline" type="button" (click)="cargar()" [disabled]="cargando()">
+        Actualizar listado
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="alert" role="status" [hidden]="!mensaje()">{{ mensaje() }}</div>
+
+    @if (error()) {
+      <div class="alert alert--error" role="alert">
+        <span>{{ error() }}</span>
+        <button class="btn btn--outline btn--sm" type="button" (click)="cargar()">
+          Reintentar
+        </button>
+      </div>
+    }
+
+    <div class="toolbar">
+      <div class="search-box">
+        <label class="visually-hidden" for="buscar">Buscar casos</label>
+        <input
+          class="form-control"
+          type="search"
+          id="buscar"
+          placeholder="Buscar por título, ubicación o descripción..."
+          autocomplete="off"
+          [value]="busqueda()"
+          (input)="busqueda.set($any($event.target).value)"
+        />
+      </div>
+
+      <div class="filter-box">
+        <label class="form-label" for="filtrar-categoria">Categoría</label>
+        <select
+          class="form-control"
+          id="filtrar-categoria"
+          [value]="filtroCategoria()"
+          (change)="filtroCategoria.set($any($event.target).value)"
+        >
+          <option value="">Todas</option>
+          <option value="perros">Perros</option>
+          <option value="gatos">Gatos</option>
+          <option value="fauna-silvestre">Fauna silvestre</option>
+        </select>
+      </div>
+
+      <div class="filter-box">
+        <label class="form-label" for="filtrar-urgencia">Urgencia</label>
+        <select
+          class="form-control"
+          id="filtrar-urgencia"
+          [value]="filtroUrgencia()"
+          (change)="filtroUrgencia.set($any($event.target).value)"
+        >
+          <option value="">Todas</option>
+          <option value="alta">Alta</option>
+          <option value="media">Media</option>
+          <option value="baja">Baja</option>
+        </select>
+      </div>
+
+      <div class="filter-box">
+        <label class="form-label" for="filtrar-estado">Estado</label>
+        <select
+          class="form-control"
+          id="filtrar-estado"
+          [value]="filtroEstado()"
+          (change)="filtroEstado.set($any($event.target).value)"
+        >
+          <option value="">Todos</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="en-atencion">En atención</option>
+          <option value="resuelto">Resuelto</option>
+          <option value="cerrado">Cerrado</option>
+        </select>
+      </div>
+
+      <p class="results-count" aria-live="polite">
+        Mostrando {{ filtrados().length }} de {{ casos().length }} casos
+      </p>
+    </div>
+
+    @if (cargando()) {
+      <div class="panel loading-panel">Cargando casos desde la API...</div>
+    } @else if (casos().length === 0) {
+      <div class="empty-state">
+        <strong>Aún no hay casos registrados</strong>
+        <p>Registra el primer rescate para que aparezca en este listado.</p>
+        <div class="cluster section__footer" style="justify-content: center">
+          <a class="btn btn--primary" routerLink="/reportar">Reportar rescate</a>
+        </div>
+      </div>
+    } @else if (filtrados().length === 0) {
+      <div class="empty-state">
+        <strong>No encontramos casos con esos filtros</strong>
+        <p>Prueba con otra búsqueda o restablece los filtros.</p>
+        <div class="cluster section__footer" style="justify-content: center">
+          <button class="btn btn--outline" type="button" (click)="limpiarFiltros()">
+            Limpiar filtros
+          </button>
+        </div>
+      </div>
+    } @else {
+      <div class="table-wrapper">
+        <table class="data-table">
+          <caption class="visually-hidden">
+            Registro de casos de rescate del Refugio Huellitas
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Título del caso</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Urgencia</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (caso of filtrados(); track idDeCaso(caso)) {
+              <tr>
+                <td data-label="Código">
+                  <span class="case-code">{{ codigoCaso(caso) }}</span>
+                </td>
+                <td data-label="Fecha">{{ formatearFecha(caso.fecha_registro) }}</td>
+                <td data-label="Título del caso">
+                  <span class="case-title">{{ caso.titulo }}</span>
+                  <span class="case-subtitle">📍 {{ caso.ubicacion }}</span>
+                </td>
+                <td data-label="Categoría">{{ categoriaLabel[caso.categoria] }}</td>
+                <td data-label="Urgencia">
+                  <span [class]="'badge ' + urgenciaBadge[caso.nivel_urgencia]">
+                    {{ urgenciaLabel[caso.nivel_urgencia] }}
+                  </span>
+                </td>
+                <td data-label="Estado">
+                  <span [class]="'badge ' + estadoBadge[caso.estado]">
+                    {{ estadoLabel[caso.estado] }}
+                  </span>
+                </td>
+                <td data-label="Acciones">
+                  <div class="table-actions">
+                    <a
+                      class="btn btn--outline btn--sm"
+                      [routerLink]="['/editar', idDeCaso(caso)]"
+                    >
+                      Editar
+                    </a>
+                    <button
+                      class="btn btn--danger btn--sm"
+                      type="button"
+                      (click)="eliminar(caso)"
+                      [disabled]="eliminandoId() === idDeCaso(caso)"
+                    >
+                      {{ eliminandoId() === idDeCaso(caso) ? 'Eliminando...' : 'Eliminar' }}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <td colspan="6">Total de casos mostrados</td>
+              <td>{{ filtrados().length }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="legend" aria-label="Leyenda de urgencias">
+        <span class="legend__label">Urgencia:</span>
+        <span class="badge badge--alta">Alta</span>
+        <span class="badge badge--media">Media</span>
+        <span class="badge badge--baja">Baja</span>
+      </div>
+    }
+
+    <p class="text-small text-muted" style="margin-top: var(--space-4)">
+      Los datos se obtienen en tiempo real desde la API REST (MongoDB Atlas en producción o
+      almacenamiento en memoria como respaldo).
+    </p>
+  </div>
+</section>

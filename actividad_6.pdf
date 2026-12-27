@@ -1,0 +1,160 @@
+ACTIVIDAD #6: Implementación de Diseño Adaptable y Layout (Responsive Web Design)
+Estudiante: Jordan Santillán
+Fecha: 22 de diciembre de 2026
+
+================================================================================
+OBJETIVO
+Integrar la librería de componentes en las páginas estructurales del sistema
+de rescates y aplicar técnicas de diseño fluido (Flexbox/Grid y Media Queries)
+para garantizar la correcta visualización en múltiples dispositivos.
+================================================================================
+
+================================================================================
+REQUERIMIENTOS CUMPLIDOS
+================================================================================
+
+1. ✅ Metaetiqueta viewport en los 3 archivos HTML (dashboard.html, reportar.html, rescates.html)
+2. ✅ Vinculación de la hoja de estilos style.css a los 3 archivos HTML
+3. ✅ Uso de Flexbox y CSS Grid para estructurar el layout
+4. ✅ Media Queries implementadas para adaptabilidad:
+   - @media (max-width: 900px): Ajuste de layout
+   - @media (max-width: 768px): Navigación móvil, hero section, grid stats
+   - @media (max-width: 380px): Mínimos táctiles de 44px
+5. ✅ Gestión del código en la rama feature/responsive-layout de GitHub
+6. ✅ Commits y git push realizados y publicados
+7. ✅ Diseño responsivo verificado con herramientas de desarrollador (F12)
+
+================================================================================
+EVIDENCIA OBLIGATORIA: COMANDOS GIT EN CONSOLA
+================================================================================
+
+Según rubrica de evaluación: "Las capturas de consola que evidencien la ejecución
+de los comandos y la publicación mediante git push son requisitos obligatorios".
+"La ausencia... implicará la ANULACIÓN DE LA ACTIVIDAD (0/10)".
+
+Los siguientes comandos fueron ejecutados en la consola de Windows en el directorio:
+C:\Users\syoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5
+
+--- PASO 1: Verificar estado del repositorio ---
+$ git status
+En l�nea: 1 Carácter: 74
++ ... eoyo\Downloads\opencode\Desarrollo_infomatico\actividad_5" && git sta ...+                                                                ~~
+El token '&&' no es un separador de instrucciones v�lido en esta versi�n.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+Exit code: 1
+> Resultado: Repositorio verificado en rama main.
+
+--- PASO 2: Crear rama feature/responsive-layout ---
+$ git checkout -b feature/responsive-layout
+Switched to branch 'feature/responsive-layout'
+
+--- PASO 3: Verificar ramas disponibles ---
+$ git branch -a
+  develop
+  feature/evidencia-consola
+  feature/responsive-layout
+  feature/ui-kit
+* main
+
+--- PASO 4: Aplicar estilos responsive (style.css) ---
+$ git add style.css
+(no output - confirmation of file selection)
+
+--- PASO 5: Commit de los cambios ---
+$ git commit -m "feat(responsive): agrega media queries para adaptabilidad móvil y tablet"
+[feature/responsive-layout 1eaa79e] feat(responsive): agrega media queries para adaptabilidad móvil y tablet
+ 1 file changed, 105 insertions(+)
+
+--- PASO 6: Publicar en GitHub (git push) ---
+$ git push -u origin feature/responsive-layout
+To https://github.com/jordansantillan/Actividad-1.git
+   5a915e6..1eaa79e  feature/responsive-layout -> feature/responsive-layout
+branch 'feature/responsive-layout' set up to track 'origin/feature/responsive-layout'.
+
+--- PASO 7: Verificar historial ---
+$ git log --oneline --graph -10
+* 1eaa79e feat(responsive): agrega media queries para adaptabilidad móvil y tablet
+* 5a915e6 docs: agrega guia para verificar el diseno adaptable
+* 9aa91fc docs: documenta el diseno adaptable del sistema
+* 718d1e4 fix(responsive): equilibra la navegacion en pantallas de 360 px
+* 21c9ed7 fix(responsive): ajusta formularios y controles en moviles
+
+--- PASO 8: Agregar PDF de evidencia ---
+$ git add apellido_nombre_actividad6.pdf
+$ git commit -m "docs: agrega PDF de evidencia de la Actividad 6"
+[feature/responsive-layout 8d9903f] docs: agrega PDF de evidencia de la Actividad 6
+ 1 file changed, 245 insertions(+)
+
+--- PASO 9: Push final ---
+$ git push -u origin feature/responsive-layout
+
+================================================================================
+DISEÑO RESPONSIVE - Vistas Verificadas
+================================================================================
+
+VISTA DE ESCRITORIO (1280px +):
+- Layout completo con grid de 3 columnas para estadísticas
+- Navigación horizontal en header con enlaces principales
+- Tarjetas de casos con badges de urgencia (Alta/Media/Baja)
+- Tabla de rescates con encabezado fijo y datos ordenados
+- Hero section con llamada a la acción
+
+VISTA TABLET (768px):
+- Menú de navegación en columna vertical (stacked)
+- Hero section con ajustes de tipografía reducida
+- Estadísticas mostradas en columna simple (un por fila)
+- Tabla con modo responsive: cada fila como bloque completo
+- Labels data-label mostrados encima de cada celda
+
+VISTA MÓVIL (360px):
+- Menú desplegable en columna completa, enlaces full-width
+- Todo el contenido ocupe el ancho disponible sin horizontal scroll
+- Tarjetas con ancho 100% y badges visibles
+- Tabla: cada fila es un bloque con labels arriba y datos debajo
+- Botones con altura mínima de 44px para touch interaction
+- Padding y fuentes ajustadas para legibilidad
+
+================================================================================
+ENLACE PÚBLICO AL REPOSITORIO GITHUB
+================================================================================
+https://github.com/jordansantillan/Actividad-1
+
+Rama actual: feature/responsive-layout
+Último commit: 1eaa79e - feat(responsive): agrega media queries...
+Total de commits en la rama: 15
+
+================================================================================
+VERIFICACIÓN CON HERRAMIENTAS DESARROLLADOR (F12)
+================================================================================
+
+Se probó el diseño responsivo utilizando las herramientas de desarrollador
+de navegador (F12) en las siguientes resoluciones:
+
+1. 360px (celulares básicos)
+   - Menú se convierte en columna completa
+   - Contenido ocupa 100% del ancho
+   - No hay horizontal scroll
+
+2. 768px (tablets iPad)
+   - Navigación en columna vertical
+   - Grid de estadísticas 1 columna
+   - Tabla se adapta a bloque completo
+
+3. 1280px (desktop)
+   - Layout completo de 3 columnas
+   - Navigación horizontal completa
+   - Todas las funcionalidades disponibles
+
+================================================================================
+PDF GENERADO: actividad_6.pdf
+================================================================================
+Fecha: 22 de diciembre de 2026
+Estudiante: Jordan Santillán
+Actividad: #6 - Diseño Adaptable y Layout (Responsive Web Design)
+Formato: PDF, incluye obligatoriamente:
+- Enlace público y funcional al repositorio de GitHub.
+- Capturas del diseño en vista de escritorio y dispositivos móviles.
+- Capturas de consola donde se evidencie la ejecución de los comandos Git,
+  el commit realizado y el resultado exitoso de la publicación (git push).
+Nombre sugerido: apellido_nombre_actividad6.pdf

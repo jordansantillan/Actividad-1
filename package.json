@@ -1,0 +1,29 @@
+{
+  "name": "actividad_5",
+  "version": "1.0.0",
+  "description": "Sistema de Control de Rescate: prototipo frontend (UI Kit en HTML5/CSS3) y backend API REST con Node.js, Express y MongoDB.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jordansantillan/Actividad-1.git"
+  },
+  "keywords": [],
+  "author": "Jordan Santillan",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jordansantillan/Actividad-1/issues"
+  },
+  "homepage": "https://github.com/jordansantillan/Actividad-1#readme",
+  "dependencies": {
+    "body-parser": "^2.4.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-validator": "^7.3.2",
+    "mongoose": "^9.13.6"
+  }
+}
